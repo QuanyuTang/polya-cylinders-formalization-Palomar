@@ -10,14 +10,15 @@ This Lean 4 formalization was created by **Gemini** based on the authors' origin
 
 Let $n \ge 1$ and let $\Omega \subset \mathbb{R}^n$ be a bounded domain (open, bounded, connected) such that the embedding $H^1(\Omega) \hookrightarrow L^2(\Omega)$ is compact (no Lipschitz boundary assumption is required).
 
-- **Dirichlet Laplacian:** eigenvalues $0 \lt \lambda_1(\Omega) \le \lambda_2(\Omega) \le \cdots$ are defined variationally by the Courant–Fischer min–max formula for the energy form $\sum_{i=1}^n \|D_i u\|_{L^2(\mathbb{R}^n)}^2$ on $H^1_0(\Omega; \mathbb{R})$ (the closure of $C_c^\infty(\Omega; \mathbb{R})$ in $L^2(\mathbb{R}^n) \oplus L^2(\mathbb{R}^n)^n$), indexed from $1$ and repeated with multiplicity.
-- **Neumann Laplacian:** eigenvalues $0 = \mu_0(\Omega) \le \mu_1(\Omega) \le \cdots$ are defined variationally by the Courant–Fischer min–max formula for the energy form $\sum_{i=1}^n \|D_i u\|_{L^2(\Omega)}^2$ on $H^1(\Omega; \mathbb{C})$ (weak gradients in $L^2(\Omega; \mathbb{C})^n$), indexed from $0$ and repeated with multiplicity.
-- **Constants:** let $\omega_s = |B_1^s|$ be the volume of the open unit ball in $\mathbb{R}^s$, and let
-  ```math
-  L^{\mathrm{cl}}_{\gamma, s} = \frac{\Gamma(1 + \gamma)}{(4\pi)^{s/2}\,\Gamma(1 + \gamma + s/2)},
-  \qquad
-  L_{1/2, n} = L^{\mathrm{cl}}_{1/2, n} = \frac{\omega_{n+1}}{2^{n+1}\pi^n}.
-  ```
+- **Dirichlet Laplacian:** eigenvalues $0 \lt \lambda_1(\Omega) \le \lambda_2(\Omega) \le \cdots$ are defined variationally by the Courant–Fischer min–max formula for the energy form $`\sum_{i=1}^n \|D_i u\|_{L^2(\mathbb{R}^n)}^2`$ on $H^1_0(\Omega; \mathbb{R})$ (the closure of $C_c^\infty(\Omega; \mathbb{R})$ in $L^2(\mathbb{R}^n) \oplus L^2(\mathbb{R}^n)^n$), indexed from $1$ and repeated with multiplicity.
+- **Neumann Laplacian:** eigenvalues $0 = \mu_0(\Omega) \le \mu_1(\Omega) \le \cdots$ are defined variationally by the Courant–Fischer min–max formula for the energy form $`\sum_{i=1}^n \|D_i u\|_{L^2(\Omega)}^2`$ on $H^1(\Omega; \mathbb{C})$ (weak gradients in $L^2(\Omega; \mathbb{C})^n$), indexed from $0$ and repeated with multiplicity.
+- **Constants:** let $\omega_s = |B_1^s|$ be the volume of the open unit ball in $\mathbb{R}^s$, and define
+
+```math
+L^{\mathrm{cl}}_{\gamma, s} = \frac{\Gamma(1 + \gamma)}{(4\pi)^{s/2}\,\Gamma(1 + \gamma + s/2)},
+\qquad
+L_{1/2, n} = L^{\mathrm{cl}}_{1/2, n} = \frac{\omega_{n+1}}{2^{n+1}\pi^n}.
+```
 
 The formalization establishes the following six theorems (stated in `Challenge.lean` under namespace `PalomarPolyaCylinders`, proved in `PolyaCylinders/Main.lean`, and exported by `Solution.lean`):
 
@@ -37,7 +38,7 @@ For $\Omega$ as above and every $\lambda \gt 0$,
 \mathcal{R}^D_\Omega(\lambda) < L_{1/2, n}\,|\Omega|\,\lambda^{(n+1)/2} < \mathcal{R}^N_\Omega(\lambda),
 ```
 
-where $\mathcal{R}^D_\Omega(\lambda) = \sum_{j=1}^{\infty} (\lambda - \lambda_j(\Omega))_+^{1/2}$ and $\mathcal{R}^N_\Omega(\lambda) = \sum_{j=0}^{\infty} (\lambda - \mu_j(\Omega))_+^{1/2}$.
+where $`\mathcal{R}^D_\Omega(\lambda) = \sum_{j=1}^{\infty} (\lambda - \lambda_j(\Omega))_+^{1/2}`$ and $`\mathcal{R}^N_\Omega(\lambda) = \sum_{j=0}^{\infty} (\lambda - \mu_j(\Omega))_+^{1/2}`$.
 
 ### 3. Dirichlet cylinder inequality for general finite-measure open sets (`strict_polya_cylinder_dirichlet`)
 
@@ -57,11 +58,11 @@ For every $n \ge 1$, every nonempty open set $\Omega \subset \mathbb{R}^n$ of fi
 
 ### 5. Optimality of $L_{1/2, n}$ for the Dirichlet bound (`strict_dirichlet_half_order_riesz_optimal`)
 
-For every $n \ge 1$ and every $C \lt L_{1/2, n}$, there exist a nonempty open set $\Omega \subset \mathbb{R}^n$ of finite measure and $\lambda \gt 0$ such that $C\,|\Omega|\,\lambda^{(n+1)/2} \lt \mathcal{R}^D_\Omega(\lambda)$.
+For every $n \ge 1$ and every $C \lt L_{1/2, n}$, there exist a nonempty open set $\Omega \subset \mathbb{R}^n$ of finite measure and $\lambda \gt 0$ such that $`C\,|\Omega|\,\lambda^{(n+1)/2} \lt \mathcal{R}^D_\Omega(\lambda)`$.
 
 ### 6. Optimality of $L_{1/2, n}$ for the Neumann bound (`strict_neumann_half_order_riesz_optimal`)
 
-For every $n \ge 1$ and every $C \gt L_{1/2, n}$, there exist a bounded domain $\Omega \subset \mathbb{R}^n$ with compact embedding $H^1(\Omega) \hookrightarrow L^2(\Omega)$ and $\lambda \gt 0$ such that $\mathcal{R}^N_\Omega(\lambda) \lt C\,|\Omega|\,\lambda^{(n+1)/2}$.
+For every $n \ge 1$ and every $C \gt L_{1/2, n}$, there exist a bounded domain $\Omega \subset \mathbb{R}^n$ with compact embedding $H^1(\Omega) \hookrightarrow L^2(\Omega)$ and $\lambda \gt 0$ such that $`\mathcal{R}^N_\Omega(\lambda) \lt C\,|\Omega|\,\lambda^{(n+1)/2}`$.
 
 ## Proof architecture
 
