@@ -1,0 +1,32 @@
+name = "PolyaCylinders"
+defaultTargets = ["DirichletHalfOrder", "NeumannHalfOrder", "PolyaCylinders", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+version = "git#v4.36.0"
+
+[[require]]
+name = "functionspaces"
+git = "https://github.com/mario-ullrich/Lean-FunctionSpaces.git"
+rev = "5eadda557e3db231987b9def755695b4a83a89d2"
+
+[[lean_lib]]
+name = "DirichletHalfOrder"
+globs = ["DirichletHalfOrder.+"]
+
+[[lean_lib]]
+name = "NeumannHalfOrder"
+globs = ["NeumannHalfOrder.+"]
+
+[[lean_lib]]
+name = "PolyaCylinders"
+globs = ["PolyaCylinders.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

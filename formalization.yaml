@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Pólya's Conjecture for Products of an Interval and a Euclidean Domain"
+  description: >-
+    A Lean 4 / Mathlib formalization proving both the strict Dirichlet and strict Neumann
+    parts of Pólya's conjecture on product cylinders (0, a) × Ω ⊂ ℝ^{n+1} (n ≥ 1, a > 0),
+    together with the sharp two-sided half-order Riesz mean inequality
+    R^D_Ω(λ) < L_{1/2, n} |Ω| λ^{(n+1)/2} < R^N_Ω(λ) and optimality of both constants.
+    For the Neumann inequalities, Ω is any bounded domain (open, bounded, connected) such
+    that the embedding H¹(Ω) ↪ L²(Ω) is compact (no Lipschitz boundary assumption required).
+    For the Dirichlet inequalities, Ω may be any nonempty open set of finite measure.
+  authors:
+    - "Xiang He"
+    - "Quanyu Tang"
+    - "Zuoqin Wang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Xiang He"
+    - "Quanyu Tang"
+    - "Zuoqin Wang"
+
+classification:
+  arxiv: ["math.SP", "math.AP"]
+  msc2020: ["35P15", "35P20", "35J05"]
+
+sources:
+  - title: "Pólya's Conjecture for Products of an Interval and a Euclidean Domain"
+    authors:
+      - "Xiang He"
+      - "Quanyu Tang"
+      - "Zuoqin Wang"
+    type: paper
+    location: "Theorem cylinder and Theorem half (LaTeX source intentionally omitted from this repository)"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Formalized by Gemini directly from the authors' original informal proof.
+      The original LaTeX manuscript is intentionally omitted from this repository.
+
+status:
+  scope: >-
+    Formalized and proved without sorry:
+    (1) PalomarPolyaCylinders.theorem_cylinder
+    (2) PalomarPolyaCylinders.theorem_half
+    (3) PalomarPolyaCylinders.strict_polya_cylinder_dirichlet
+    (4) PalomarPolyaCylinders.strict_dirichlet_half_order_riesz
+    (5) PalomarPolyaCylinders.strict_dirichlet_half_order_riesz_optimal
+    (6) PalomarPolyaCylinders.strict_neumann_half_order_riesz_optimal
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  dependencies:
+    - name: "mathlib"
+      repo: "https://github.com/leanprover-community/mathlib4"
+      rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      tag: "v4.36.0"
+    - name: "functionspaces"
+      repo: "https://github.com/mario-ullrich/Lean-FunctionSpaces.git"
+      rev: "5eadda557e3db231987b9def755695b4a83a89d2"
+      note: "Used for CompactDenseEmbedding spectral theory and Rellich compactness on open cubes."
+  main_results:
+    - declaration: "PalomarPolyaCylinders.theorem_cylinder"
+      file: "PolyaCylinders/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarPolyaCylinders.theorem_half"
+      file: "PolyaCylinders/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarPolyaCylinders.strict_polya_cylinder_dirichlet"
+      file: "PolyaCylinders/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarPolyaCylinders.strict_dirichlet_half_order_riesz"
+      file: "PolyaCylinders/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarPolyaCylinders.strict_dirichlet_half_order_riesz_optimal"
+      file: "PolyaCylinders/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarPolyaCylinders.strict_neumann_half_order_riesz_optimal"
+      file: "PolyaCylinders/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini"]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: >-
+        Formalized by Gemini from the authors' original informal proof in Lean 4 (v4.36.0)
+        using Mathlib and Lean-FunctionSpaces. All theorems, definitions, and Palomar
+        Challenge/Solution interfaces were verified against the Lean kernel and axiom audit.

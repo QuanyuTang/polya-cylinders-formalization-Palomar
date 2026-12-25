@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalomarPolyaCylinders.theorem_cylinder",
+    "PalomarPolyaCylinders.theorem_half",
+    "PalomarPolyaCylinders.strict_polya_cylinder_dirichlet",
+    "PalomarPolyaCylinders.strict_dirichlet_half_order_riesz",
+    "PalomarPolyaCylinders.strict_dirichlet_half_order_riesz_optimal",
+    "PalomarPolyaCylinders.strict_neumann_half_order_riesz_optimal"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
