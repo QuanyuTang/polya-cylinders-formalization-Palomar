@@ -238,7 +238,7 @@ noncomputable def neumannRieszMean {n : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin 
     (lam : ℝ) : ENNReal :=
   ∑' j : ℕ, (ENNReal.ofReal lam - neumannEigenvalue Ω j) ^ ((1 : ℝ) / 2)
 
-/-! ### Main theorems (	hm:cylinder and 	hm:half) -/
+/-! ### Main theorems (`cylinder` and `half`) -/
 
 theorem theorem_cylinder (n : ℕ) (hn : 1 ≤ n)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) (hΩ : IsBoundedDomainCompactH1 n Ω)

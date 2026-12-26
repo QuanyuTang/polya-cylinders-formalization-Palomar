@@ -64,6 +64,14 @@ For every $n \ge 1$ and every $C \lt L_{1/2, n}$, there exist a nonempty open se
 
 For every $n \ge 1$ and every $C \gt L_{1/2, n}$, there exist a bounded domain $\Omega \subset \mathbb{R}^n$ with compact embedding $H^1(\Omega) \hookrightarrow L^2(\Omega)$ and $\lambda \gt 0$ such that $`\mathcal{R}^N_\Omega(\lambda) \lt C\,|\Omega|\,\lambda^{(n+1)/2}`$.
 
+## Correspondence with the manuscript
+
+The proof of Theorem 1.1 counts Dirichlet eigenvalues **at or below** the threshold and Neumann eigenvalues **strictly below** it. At the proposed bound for index $k$, these counts are respectively at most $k-1$ and at least $k+1$. This excludes equality on both sides, including at repeated eigenvalues. See [the Dirichlet count](DirichletHalfOrder/ProductCubes.lean) and [the Neumann product basis](NeumannHalfOrder/Cylinder.lean).
+
+The six Palomar statements use extended nonnegative reals for the variational infima and infinite sums. [Real.lean](PolyaCylinders/Real.lean) proves that the Dirichlet cylinder eigenvalue and the Neumann Riesz mean are finite under the stated hypotheses. The opposite endpoints are finite by the upper bounds. Import `PolyaCylinders` for the resulting real-valued theorems `PolyaCylinders.theorem_cylinder_real` and `PolyaCylinders.theorem_half_real`.
+
+For Theorem 1.2, [`PolyaCylinders.strict_dirichlet_half_order_riesz_optimal_compact_H1`](PolyaCylinders/Main.lean) proves Dirichlet sharpness even on the bounded connected domains with compact embedding used for the two-sided inequality. Both sharpness proofs use open cubes at energy one. The [axiom audit](verification/Audit.lean) checks these three additional results alongside the six original Palomar exports.
+
 ## Proof architecture
 
 | Component | Contents |
@@ -77,6 +85,7 @@ For every $n \ge 1$ and every $C \gt L_{1/2, n}$, there exist a bounded domain $
 | `PolyaCylinders/OpenCubeLip.lean` | Proof that open cubes $(0, s)^n$ are bounded Lipschitz open sets (via inward diagonal epigraph charts) |
 | `PolyaCylinders/NeumannCompactH1.lean` | Orthogonal change-of-basis isometry `H1Submodule Ω ≃ₗᵢ[ℂ] Rd.neumannSpace` and generalization of the Neumann eigenbasis and main theorems to arbitrary bounded domains with compact embedding $H^1(\Omega) \hookrightarrow L^2(\Omega)$, plus optimality of $L_{1/2, n}$ via cubes |
 | `PolyaCylinders/Main.lean` | Assembly of all six main theorems |
+| `PolyaCylinders/Real.lean` | Finiteness of the endpoints and both strict inequalities over the reals |
 | `verification/Audit.lean` | Guarded `#print axioms` checks and `rfl` definitional-equality checks across `PalomarPolyaCylinders`, `PolyaCylinders`, `DirichletHalfOrder`, and `NeumannHalfOrder` |
 
 ## Dependencies and axioms

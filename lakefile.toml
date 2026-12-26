@@ -13,15 +13,15 @@ rev = "5eadda557e3db231987b9def755695b4a83a89d2"
 
 [[lean_lib]]
 name = "DirichletHalfOrder"
-globs = ["DirichletHalfOrder.+"]
+globs = ["DirichletHalfOrder.*"]
 
 [[lean_lib]]
 name = "NeumannHalfOrder"
-globs = ["NeumannHalfOrder.+"]
+globs = ["NeumannHalfOrder.*"]
 
 [[lean_lib]]
 name = "PolyaCylinders"
-globs = ["PolyaCylinders.+"]
+globs = ["PolyaCylinders.*"]
 
 [[lean_lib]]
 name = "Challenge"

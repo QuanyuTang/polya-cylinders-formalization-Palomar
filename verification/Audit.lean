@@ -1,14 +1,14 @@
 module
 
-public import PolyaCylinders.Main
+public import PolyaCylinders
 public import Solution
 
 /-!
 # Verification audit for the Pólya-for-cylinders formalization
 
 Checks:
-1. All six substantive theorems in `PolyaCylinders` and their Palomar wrappers in `Solution`
-   depend only on `[propext, Classical.choice, Quot.sound]`.
+1. All six Palomar exports, the two real-valued inequalities and Dirichlet sharpness
+   on the compact-embedding class depend only on `[propext, Classical.choice, Quot.sound]`.
 2. Every statement-side definition in `PalomarPolyaCylinders` is definitionally equal (`rfl`)
    to its counterpart in `PolyaCylinders`, `DirichletHalfOrder`, and `NeumannHalfOrder`.
 -/
@@ -36,6 +36,18 @@ Checks:
 /-- info: 'PalomarPolyaCylinders.strict_neumann_half_order_riesz_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms PalomarPolyaCylinders.strict_neumann_half_order_riesz_optimal
+
+/-- info: 'PolyaCylinders.strict_dirichlet_half_order_riesz_optimal_compact_H1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PolyaCylinders.strict_dirichlet_half_order_riesz_optimal_compact_H1
+
+/-- info: 'PolyaCylinders.theorem_cylinder_real' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PolyaCylinders.theorem_cylinder_real
+
+/-- info: 'PolyaCylinders.theorem_half_real' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms PolyaCylinders.theorem_half_real
 
 /-! Definitional equality checks against `PolyaCylinders`, `DirichletHalfOrder`, and `NeumannHalfOrder`. -/
 

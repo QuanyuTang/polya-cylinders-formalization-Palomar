@@ -249,6 +249,39 @@ theorem strict_dirichlet_half_order_riesz_optimal (n : ℕ) (hn : 1 ≤ n)
   rw [← rieszConstant_eq_semiclassicalConstant_half n] at hC
   exact DirichletHalfOrder.strict_dirichlet_half_order_riesz_optimal n hn C hC
 
+/-- The cubes used for sharpness satisfy the common hypotheses of both inequalities. -/
+theorem openCube_isBoundedDomainCompactH1 (n : ℕ) (hn : 1 ≤ n) {s : ℝ} (hs : 0 < s) :
+    IsBoundedDomainCompactH1 n (DirichletHalfOrder.openCube n s) := by
+  apply isBoundedDomainCompactH1_of_lipschitz hn (openCube_isBoundedLipschitzOpen n hn hs)
+  refine ⟨DirichletHalfOrder.openCube_nonempty n hs, Convex.isPreconnected ?_⟩
+  intro x hx y hy a b ha hb hab i
+  have hxi := hx i
+  have hyi := hy i
+  change 0 < a * x i + b * y i ∧ a * x i + b * y i < s
+  by_cases ha0 : a = 0
+  · subst ha0; simp at hab; subst hab; simpa using hyi
+  · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+    exact ⟨by nlinarith [hxi.1, hyi.1], by nlinarith [hxi.2, hyi.2]⟩
+
+open DirichletHalfOrder in
+/-- Dirichlet sharpness already holds on the bounded connected domains with compact
+`H¹ ↪ L²` in the two-sided theorem. The witness is an open cube at energy one. -/
+theorem strict_dirichlet_half_order_riesz_optimal_compact_H1 (n : ℕ) (hn : 1 ≤ n)
+    (C : ℝ) (hC : C < NeumannHalfOrder.semiclassicalConstant (1 / 2) n) :
+    ∃ (Ω : Set (EuclideanSpace ℝ (Fin n))) (_ : IsBoundedDomainCompactH1 n Ω)
+      (lam : ℝ) (_ : 0 < lam),
+      ENNReal.ofReal (C * (volume Ω).toReal * lam ^ (((n : ℝ) + 1) / 2)) <
+        dirichletRieszMean Ω lam := by
+  rw [← rieszConstant_eq_semiclassicalConstant_half n] at hC
+  obtain ⟨s, hs, h⟩ := riesz_optimal_cube_witness n C hC
+    (fun s hs => dirichletCount_openCube_eq (n + 1) (by omega) hs)
+    (fun s hs => by
+      rw [openCube_succ_eq_cylinder n s]
+      exact dirichletCount_cylinder_le_riesz hn (openCube_nonempty n hs)
+        (openCube_isOpen n s) (openCube_volume_lt_top n hs.le) hs zero_lt_one)
+  refine ⟨openCube n s, openCube_isBoundedDomainCompactH1 n hn hs, 1, zero_lt_one, ?_⟩
+  rwa [Real.one_rpow, mul_one]
+
 /-- Explicit Neumann eigenbasis on the open cube `(0, s)^n` with eigenvalues
 `∑ i, cosEig s (f i)`. -/
 private theorem openCube_exists_neumannEigenbasis : ∀ (n : ℕ) (_hn : 1 ≤ n) {s : ℝ} (_hs : 0 < s),
@@ -329,18 +362,7 @@ theorem strict_neumann_half_order_riesz_optimal (n : ℕ) (hn : 1 ≤ n)
   let Q := DirichletHalfOrder.openCube n s
   have hQ_lip : NeumannHalfOrder.IsBoundedLipschitzOpen n Q :=
     openCube_isBoundedLipschitzOpen n hn hs_pos
-  have hQ_conn : IsConnected Q := by
-    refine ⟨DirichletHalfOrder.openCube_nonempty n hs_pos, (Convex.isPreconnected ?_)⟩
-    intro x hx y hy a b ha hb hab i
-    have hxi := hx i; have hyi := hy i
-    change 0 < a * x i + b * y i ∧ a * x i + b * y i < s
-    by_cases ha0 : a = 0
-    · subst ha0; simp at hab; subst hab; simpa using hyi
-    · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
-      exact ⟨by nlinarith [hxi.1, hyi.1], by nlinarith [hxi.2, hyi.2]⟩
-  have hQ_compact : IsBoundedDomainCompactH1 n Q :=
-    isBoundedDomainCompactH1_of_lipschitz hn hQ_lip hQ_conn
-  refine ⟨Q, hQ_compact, 1, zero_lt_one, ?_⟩
+  refine ⟨Q, openCube_isBoundedDomainCompactH1 n hn hs_pos, 1, zero_lt_one, ?_⟩
   rw [Real.one_rpow, mul_one,
     DirichletHalfOrder.openCube_volume n hs_pos.le,
     ENNReal.toReal_ofReal (pow_nonneg hs_pos.le n)]

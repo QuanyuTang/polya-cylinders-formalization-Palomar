@@ -4,10 +4,11 @@ public import DirichletHalfOrder.Finish
 public import DirichletHalfOrder.ProductCubes
 
 /-!
-# Palomar Main Entry Point: Re-exporting All 7 Theorems
+# Main Dirichlet results
 
-Exports the exact 7 theorems of `Challenge.lean` (in namespace `DirichletHalfOrder`, matching
-`Solution.lean`'s exact type checks via `rfl`):
+The Dirichlet library supplies the following results for the combined cylinder project.
+See `PolyaCylinders.Main` for the statements corresponding to `Challenge.lean`.
+
 1. `strict_dirichlet_half_order_riesz`
 2. `strict_dirichlet_half_order_riesz_optimal`
 3. `strict_dirichlet_polya_cylinder_count`

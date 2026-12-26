@@ -10,7 +10,7 @@ public import DirichletHalfOrder.LatticeCount
 /-!
 # Product eigenbasis, cylinder counting, Pólya inequalities, and optimality (`sec:product`)
 
-This module formalizes Section 12 of the paper:
+The Dirichlet product argument uses the following ingredients.
 * `prodSplitMeasEquiv d`: measure-preserving measurable equivalence
   `EuclideanSpace ℝ (Fin (d + 1)) ≃ᵐ EuclideanSpace ℝ (Fin d) × ℝ` mapping `x` to
   `((x 0, ..., x (d-1)), x d)`.
@@ -20,8 +20,7 @@ This module formalizes Section 12 of the paper:
   `B.eig j + sinEig ℓ m` (`lem:product`).
 * `polya_count_lt_of_riesz`: `R_Ω(L) < C_d |Ω| L^{(d+1)/2} ⇒ N_O(L) < W_{d+1} |O| L^{(d+1)/2}`.
 * `polya_cylinder_equiv`: equivalence of counting and eigenvalue forms (`thm:polya`).
-* `riesz_optimal_of_cube_count` & `polya_optimal_of_cube_count`: optimality of `C_d`, `W_{d+1}`,
-  and `4π² / ω_{d+1}^{2/(d+1)}` from `lem:cube`.
+* `riesz_optimal_cube_witness` and `polya_count_optimal_of_cube` give sharpness using open cubes.
 -/
 
 @[expose] public section
@@ -219,18 +218,17 @@ theorem polya_count_optimal_of_cube (d : ℕ) (_hd : 1 ≤ d)
     _ = ((posLatticeBall (d + 1) (s / Real.pi)).ncard : ℝ) := by
         rw [inv_pow]; field_simp [hpos.ne']
 
-/-- Optimality of `C_d` in `thm:riesz` from `lem:cube` and `lem:count`. -/
-theorem riesz_optimal_of_cube (d : ℕ) (_hd : 1 ≤ d)
+/-- Keep the cube witness at energy one so that its geometric properties can be used
+when restricting sharpness to a smaller class of domains. -/
+theorem riesz_optimal_cube_witness (d : ℕ)
     (C : ℝ) (hC : C < rieszConstant d)
     (hcube_count : ∀ s : ℝ, 0 < s →
       dirichletCount (openCube (d + 1) s) 1 = ((posLatticeBall (d + 1) (s / Real.pi)).ncard : ℕ∞))
     (hcount_le : ∀ s : ℝ, 0 < s →
       (dirichletCount (openCube (d + 1) s) 1 : ENNReal) ≤
         ENNReal.ofReal (s / Real.pi) * dirichletRieszMean (openCube d s) 1) :
-    ∃ (Ω : Set (EuclideanSpace ℝ (Fin d))) (_ : Ω.Nonempty) (_ : IsOpen Ω) (_ : volume Ω < ⊤)
-      (L : ℝ) (_ : 0 < L),
-      ENNReal.ofReal (C * (volume Ω).toReal * L ^ (((d : ℝ) + 1) / 2)) <
-        dirichletRieszMean Ω L := by
+    ∃ s : ℝ, 0 < s ∧
+      ENNReal.ofReal (C * (volume (openCube d s)).toReal) < dirichletRieszMean (openCube d s) 1 := by
   have hW : C / Real.pi < weylConstant (d + 1) := by
     unfold rieszConstant at hC
     exact (div_lt_iff₀ Real.pi_pos).mpr (by linarith)
@@ -251,9 +249,8 @@ theorem riesz_optimal_of_cube (d : ℕ) (_hd : 1 ≤ d)
         Metric.measure_ball_pos volume 0 zero_lt_one
       exact ENNReal.toReal_pos hpos_m.ne' measure_ball_lt_top.ne
     exact lt_of_lt_of_le (by positivity) hb
-  refine ⟨openCube d s, openCube_nonempty d hs_pos, openCube_isOpen d s,
-    openCube_volume_lt_top d hs_pos.le, 1, zero_lt_one, ?_⟩
-  rw [openCube_volume d hs_pos.le, ENNReal.toReal_ofReal (by positivity), Real.one_rpow, mul_one]
+  refine ⟨s, hs_pos, ?_⟩
+  rw [openCube_volume d hs_pos.le, ENNReal.toReal_ofReal (by positivity)]
   have h1 : ENNReal.ofReal (s / Real.pi) * ENNReal.ofReal (C * s ^ d) <
       ENNReal.ofReal (s / Real.pi) * dirichletRieszMean (openCube d s) 1 := by
     have hlt_l : ENNReal.ofReal (s / Real.pi) * ENNReal.ofReal (C * s ^ d) <
@@ -279,5 +276,22 @@ theorem riesz_optimal_of_cube (d : ℕ) (_hd : 1 ≤ d)
     exact lt_of_lt_of_le hlt_l (hcount_le s hs_pos)
   by_contra hle; push Not at hle
   exact not_le_of_gt h1 (mul_le_mul_right hle _)
+
+/-- Optimality of the half-order constant on all nonempty finite-measure open sets. -/
+theorem riesz_optimal_of_cube (d : ℕ) (_hd : 1 ≤ d)
+    (C : ℝ) (hC : C < rieszConstant d)
+    (hcube_count : ∀ s : ℝ, 0 < s →
+      dirichletCount (openCube (d + 1) s) 1 = ((posLatticeBall (d + 1) (s / Real.pi)).ncard : ℕ∞))
+    (hcount_le : ∀ s : ℝ, 0 < s →
+      (dirichletCount (openCube (d + 1) s) 1 : ENNReal) ≤
+        ENNReal.ofReal (s / Real.pi) * dirichletRieszMean (openCube d s) 1) :
+    ∃ (Ω : Set (EuclideanSpace ℝ (Fin d))) (_ : Ω.Nonempty) (_ : IsOpen Ω) (_ : volume Ω < ⊤)
+      (L : ℝ) (_ : 0 < L),
+      ENNReal.ofReal (C * (volume Ω).toReal * L ^ (((d : ℝ) + 1) / 2)) <
+        dirichletRieszMean Ω L := by
+  obtain ⟨s, hs, h⟩ := riesz_optimal_cube_witness d C hC hcube_count hcount_le
+  refine ⟨openCube d s, openCube_nonempty d hs, openCube_isOpen d s,
+    openCube_volume_lt_top d hs.le, 1, zero_lt_one, ?_⟩
+  rwa [Real.one_rpow, mul_one]
 
 end DirichletHalfOrder

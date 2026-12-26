@@ -49,6 +49,10 @@ status:
     (4) PalomarPolyaCylinders.strict_dirichlet_half_order_riesz
     (5) PalomarPolyaCylinders.strict_dirichlet_half_order_riesz_optimal
     (6) PalomarPolyaCylinders.strict_neumann_half_order_riesz_optimal
+    The library also proves both inequalities over the reals and Dirichlet sharpness
+    on the same compact-embedding class as the Neumann inequality.
+  sorry_count: 0
+  sorry_in_definitions: 0
   axioms:
     - "propext"
     - "Classical.choice"
@@ -64,32 +68,32 @@ status:
       note: "Used for CompactDenseEmbedding spectral theory and Rellich compactness on open cubes."
   main_results:
     - declaration: "PalomarPolyaCylinders.theorem_cylinder"
-      file: "PolyaCylinders/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "PalomarPolyaCylinders.theorem_half"
-      file: "PolyaCylinders/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "PalomarPolyaCylinders.strict_polya_cylinder_dirichlet"
-      file: "PolyaCylinders/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "PalomarPolyaCylinders.strict_dirichlet_half_order_riesz"
-      file: "PolyaCylinders/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "PalomarPolyaCylinders.strict_dirichlet_half_order_riesz_optimal"
-      file: "PolyaCylinders/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "PalomarPolyaCylinders.strict_neumann_half_order_riesz_optimal"
-      file: "PolyaCylinders/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
@@ -103,3 +107,16 @@ automation:
         Formalized by Gemini from the authors' original informal proof in Lean 4 (v4.36.0)
         using Mathlib and Lean-FunctionSpaces. All theorems, definitions, and Palomar
         Challenge/Solution interfaces were verified against the Lean kernel and axiom audit.
+    - method: agent
+      models: ["Codex"]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: >-
+        Extracted the cube witness for Dirichlet sharpness and added finiteness
+        proofs, real-valued statements and corresponding axiom checks.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Compared the statements and definitions with the manuscript's cylinder and
+    half-order theorems, including the two counting endpoints, spectral indexing,
+    compact embedding hypothesis and scope of sharpness.
