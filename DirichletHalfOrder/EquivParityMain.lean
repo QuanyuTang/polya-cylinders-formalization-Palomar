@@ -6,19 +6,12 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import DirichletHalfOrder.EquivParity
 
 /-!
-# Equivariant genericity and mod-2 continuation (`lem:zero`)
+# Vertex orbits and local uniqueness (`lem:zero`)
 
-This module finishes the proof of `equivariant_zero_exists` (`lem:zero`, Section 9)
-on top of `EquivParity.lean`:
-* `isRealPoly_det_signed`: determinant of sign-twisted vertex columns is a nonzero polynomial.
-* `exists_equiv_generic_labeling`: `𝒢`-equivariant generic perturbation of vertex values on
-  free vertices (`V_free`).
-* `canonVert`, `signOfVert`: canonical representative of each `𝒢`-orbit on `V_free` and the
-  free-action cocycle.
-* `row_nonzero_of_unit_cube`: distinct vertices of a single Freudenthal unit-cube simplex
-  that all have nonzero rows lie in distinct `𝒢`-orbits!
-* `banach_unique_zero_ball`: existence and uniqueness of a zero in a closed ball for any
-  continuous map whose deviation from an invertible linear map is `(1/2)`-Lipschitz.
+`signOfVert` and `canonVert` give canonical representatives for the row sign action.
+`simplex_verts_distinct_orbits` separates the vertices of a simplex when every row at
+every vertex is nonzero. `exists_unique_zero_of_contraction` provides the local uniqueness
+argument. The full zero theorem is in `EquivParityFinal.lean`.
 -/
 
 @[expose] public section

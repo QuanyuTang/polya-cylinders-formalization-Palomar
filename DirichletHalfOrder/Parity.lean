@@ -5,16 +5,11 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Analysis.Real.Sqrt
 
 /-!
-# Continuation under row sign changes (`sec:parity`)
+# Triangular factorizations and row sign changes (`sec:parity`)
 
-This module formalizes Section 9 of the paper:
-* `def:sign`: lower triangular matrices `L_tr`, symmetric matrices `Sym_N`,
-  and sign action of `𝒢 = {±1}^N`.
-* `lem:chol`: solutions in `L_tr` of `B G Bᵀ = c I` (for `G ≻ 0`, `c > 0`) form one
-  free `𝒢`-orbit, and the derivative of `B ↦ B G Bᵀ` is invertible at each solution.
-* `lem:grid`: symmetric Freudenthal triangulation of `[-R, R]^p × [0, 1]`.
-* `lem:bottom`: unique regular zero in small balls on the bottom face.
-* `lem:parity`: equivariant parity continuation theorem.
+`signDiag` and `IsLowerTri` describe the sign action and its domain. For positive
+definite `G` and `c > 0`, this module studies the lower triangular solutions of
+`B G Bᵀ = c I`, their sign orbit and injectivity of the linearization.
 -/
 
 @[expose] public section

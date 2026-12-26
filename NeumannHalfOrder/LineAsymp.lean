@@ -7,13 +7,14 @@ public import NeumannHalfOrder.LineODE
 /-!
 # Right scattering coefficients, Volterra identity, and large-`k` asymptotics
 
-This module formalizes Appendix A, Lemmas `lem:right`, `lem:volterra`, and `lem:large`:
+The following estimates on the scattering coefficients enter `LineTrace.lean`.
+
 * `rightCoeffA`, `rightCoeffB`: unique matrices with
   `solM P k x = e^{-ikx} A(k) + e^{ikx} B(k)` for `x ≥ P.a` (`k ≠ 0`),
-  with `k ↦ k A(k)` and `k ↦ k B(k)` entire.
-* `volterra_eq`: `m_0(x, k) = e^{ikx} solM P k x` satisfies equation `eq:volterra`.
-* `coeff_A_eq`: `A(k) = I_m - (2ik)^{-1} ∫_{-a}^a U(y) m_0(y, k) dy` (equation `eq:coefficient`).
-* `det_A_asymptotic`: `det A(k) = 1 - I(U)/(2ik) + O(|k|^{-2})` uniformly for `Im k ≥ 0`
+  where `rightCoeffKA` and `rightCoeffKB` extend `k A(k)` and `k B(k)` across zero.
+* `solM0_eq_volterra`: `m_0(x, k) = e^{ikx} solM P k x` satisfies equation `eq:volterra`.
+* `rightCoeffA_eq`: `A(k) = I_m - (2ik)^{-1} ∫_{-a}^a U(y) m_0(y, k) dy` (equation `eq:coefficient`).
+* `det_rightCoeffA_asymptotic`: `det A(k) = 1 - I(U)/(2ik) + O(|k|^{-2})` uniformly for `Im k ≥ 0`
   as `|k| → ∞` (equation `eq:det`).
 -/
 

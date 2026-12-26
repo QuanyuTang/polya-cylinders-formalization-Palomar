@@ -8,19 +8,12 @@ public import DirichletHalfOrder.PolyaLift
 public import DirichletHalfOrder.LatticeCount
 
 /-!
-# Product eigenbasis, cylinder counting, Pólya inequalities, and optimality (`sec:product`)
+# Cylinder geometry, counting estimates and sharpness on cubes
 
-The Dirichlet product argument uses the following ingredients.
-* `prodSplitMeasEquiv d`: measure-preserving measurable equivalence
-  `EuclideanSpace ℝ (Fin (d + 1)) ≃ᵐ EuclideanSpace ℝ (Fin d) × ℝ` mapping `x` to
-  `((x 0, ..., x (d-1)), x d)`.
-* `volume_cylinderWithBase`: `volume (cylinderWithBase d Ω a ℓ) = volume Ω * ENNReal.ofReal ℓ`.
-* `product_dirichletEigenbasis`: given `DirichletEigenbasis Ω` and the interval sine basis on
-  `(a, a + ℓ)`, constructs `DirichletEigenbasis (cylinderWithBase d Ω a ℓ)` with eigenvalues
-  `B.eig j + sinEig ℓ m` (`lem:product`).
-* `polya_count_lt_of_riesz`: `R_Ω(L) < C_d |Ω| L^{(d+1)/2} ⇒ N_O(L) < W_{d+1} |O| L^{(d+1)/2}`.
-* `polya_cylinder_equiv`: equivalence of counting and eigenvalue forms (`thm:polya`).
-* `riesz_optimal_cube_witness` and `polya_count_optimal_of_cube` give sharpness using open cubes.
+`prodSplitMeasEquiv` separates the last coordinate and `volume_cylinderWithBase` computes
+the product measure. `polya_count_lt_of_riesz` transfers a strict Riesz bound to the
+cylinder count. `riesz_optimal_cube_witness` and `polya_count_optimal_of_cube` derive
+sharpness from cube counts. The product eigenbasis is constructed in `ProductBasis.lean`.
 -/
 
 @[expose] public section

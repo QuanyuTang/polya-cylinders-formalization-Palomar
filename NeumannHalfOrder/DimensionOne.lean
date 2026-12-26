@@ -7,16 +7,12 @@ public import NeumannHalfOrder.Constants
 public import NeumannHalfOrder.Spectral
 
 /-!
-# Intervals and the strict Neumann half-order Riesz bound in dimension 1
+# Intervals and the strict Neumann half-order Riesz bound in dimension one
 
-This module formalizes Section 6 (`cor:interval`, `thm:half`):
-* `cosFun_weak_endpoint`: Lemma `lem:endpoint` on `(0, ℓ)`.
-* `interval_eigenbasis`: `NeumannEigenbasis (Ioo a b)` with eigenvalues `(π r / (b - a))²`
-  (Corollary `cor:interval`).
-* `interval_rieszMean_gt`: `R_{(a, b)}(L) > (b - a) L / 4` (Lemma `lem:left`).
-* `components_1d`: every nonempty bounded Lipschitz open set `Ω ⊂ ℝ¹` is a finite union of
-  pairwise disjoint bounded open intervals (Lemma `lem:components` for `d = 1`).
-* `half_order_dim_one`: Theorem `thm:half` for `d = 1`.
+`cosFun_weak_endpoint` gives the weak eigenvalue identity for the cosine modes.
+`interval_exists_neumannEigenbasis` constructs the ordered interval eigenbasis.
+`half_order_dim_one_of_components` proves the strict bound for a finite disjoint
+union of open intervals. `half_order_dim_one` applies it using `components_dim_one`.
 -/
 
 @[expose] public section

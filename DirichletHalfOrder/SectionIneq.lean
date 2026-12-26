@@ -964,9 +964,7 @@ private theorem section_GF_DC {m : ℕ} {ι : Type*} [DecidableEq ι]
   have hGF_sym : ∀ ξ ζ, GF ζ ξ = starRingEnd ℂ (GF ξ ζ) := fun ξ ζ => by
     dsimp only [GF]; simp only [map_sum, map_mul, Complex.conj_ofReal, starRingEnd_self_apply]
     exact Finset.sum_congr rfl fun _ _ => by ring
-  -- Wait: `GF ξ ζ = 0` for `ζ ∉ B₁`! So the `B₁ × B₁ᶜ` integral is ZERO!
-  -- Actually in the paper `⟨GF, D_C⟩` integrates `cSqWt ξ * Re(GF ξ ζ * conj(chiHat D (ξ - ζ)))` over `B₁ × ℝ^m`,
-  -- which equals `B₁ × B₁` because `GF` vanishes outside `B₁ × B₁`!
+  -- Swapping ξ and ζ on B₁ × B₁ conjugates both factors, preserving the real part.
   have hGF_swap : ∫ p in B₁ ×ˢ B₁, cSqWt p.2 * (GF p.1 p.2 * starRingEnd ℂ (chiHat D (p.1 - p.2))).re =
       ∫ p in B₁ ×ˢ B₁, cSqWt p.1 * (GF p.1 p.2 * starRingEnd ℂ (chiHat D (p.1 - p.2))).re := by
     have hs := (Measure.measurePreserving_swap (μ := (volume : Measure (EuclideanSpace ℝ (Fin m))))

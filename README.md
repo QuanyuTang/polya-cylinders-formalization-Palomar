@@ -66,6 +66,13 @@ For every $n \ge 1$ and every $C \gt L_{1/2, n}$, there exist a bounded domain $
 
 ## Correspondence with the manuscript
 
+Lean proves the statements of Theorems 1.1 and 1.2. Some intermediate arguments differ from the revised manuscript.
+
+- **Dirichlet.** The manuscript uses Brouwer's fixed point theorem to choose a symmetric positive definite matrix $B$. In [the Lean construction](DirichletHalfOrder/Path.lean), $B$ is lower triangular and the matrix path remains symmetric. The [equivariant zero theorem](DirichletHalfOrder/EquivParityFinal.lean) uses a mod-2 parity argument for matrix size at least two. The [scalar estimates](DirichletHalfOrder/ScalarLine.lean) use different auxiliary weights and coefficients, including $\beta=495/1000$ and $\kappa=873/1000$ in place of $2/5$ and $3/4$. The sharp constant $L_{1/2,n}$ is unchanged.
+- **Neumann.** The [trace argument](NeumannHalfOrder/LineTrace.lean) constructs a finite orthonormal family of trial functions and transfers the resulting bound by a termwise min–max comparison. This gives the variational form of the trace inequality needed for the Riesz mean estimate.
+
+Labels such as `lem:zero` in source comments are internal references. Use the Lean declaration names to locate the proofs.
+
 The proof of Theorem 1.1 counts Dirichlet eigenvalues **at or below** the threshold and Neumann eigenvalues **strictly below** it. At the proposed bound for index $k$, these counts are respectively at most $k-1$ and at least $k+1$. This excludes equality on both sides, including at repeated eigenvalues. See [the Dirichlet count](DirichletHalfOrder/ProductCubes.lean) and [the Neumann product basis](NeumannHalfOrder/Cylinder.lean).
 
 The six Palomar statements use extended nonnegative reals for the variational infima and infinite sums. [Real.lean](PolyaCylinders/Real.lean) proves that the Dirichlet cylinder eigenvalue and the Neumann Riesz mean are finite under the stated hypotheses. The opposite endpoints are finite by the upper bounds. Import `PolyaCylinders` for the resulting real-valued theorems `PolyaCylinders.theorem_cylinder_real` and `PolyaCylinders.theorem_half_real`.
@@ -79,12 +86,12 @@ For Theorem 1.2, [`PolyaCylinders.strict_dirichlet_half_order_riesz_optimal_comp
 | `Challenge.lean` | Standalone Palomar statement of record (imports only `Mathlib`; contains the 6 deliberate `sorry` placeholders) |
 | `Solution.lean` | Standalone Palomar solution exporting all 6 theorems without `sorry`, `native_decide`, or custom axioms |
 | `DirichletHalfOrder/` | Unconditional formalization of the strict Dirichlet half-order Riesz inequality on arbitrary nonempty finite-measure open sets, strict Dirichlet Pólya inequalities on cylinders, equivalence of counting and eigenvalue forms, and optimality via open cubes |
-| `NeumannHalfOrder/` | Unconditional formalization of the strict Neumann half-order Riesz inequality (including a self-contained 1D matrix Schrödinger scattering/trace formula), cosine-basis cylinder lifting, and spectral characterization |
+| `NeumannHalfOrder/` | Variational trace inequality for one-dimensional matrix Schrödinger operators, strict Neumann half-order bound, spectral characterization and product eigenbasis using cosines |
 | `PolyaCylinders/Defs.lean` | Combined `leftCylinder`, `H1Submodule`, `h1ToL2`, and `IsBoundedDomainCompactH1` definitions |
 | `PolyaCylinders/CoordSwap.lean` | Linear isometry equivalence bridging $(0, a) \times \Omega$ and $\Omega \times (0, a)$ for both Dirichlet and Neumann spectra |
 | `PolyaCylinders/OpenCubeLip.lean` | Proof that open cubes $(0, s)^n$ are bounded Lipschitz open sets (via inward diagonal epigraph charts) |
-| `PolyaCylinders/NeumannCompactH1.lean` | Orthogonal change-of-basis isometry `H1Submodule Ω ≃ₗᵢ[ℂ] Rd.neumannSpace` and generalization of the Neumann eigenbasis and main theorems to arbitrary bounded domains with compact embedding $H^1(\Omega) \hookrightarrow L^2(\Omega)$, plus optimality of $L_{1/2, n}$ via cubes |
-| `PolyaCylinders/Main.lean` | Assembly of all six main theorems |
+| `PolyaCylinders/NeumannCompactH1.lean` | Isometric identification of the two Sobolev space definitions, compactness for bounded Lipschitz domains and existence of a Neumann eigenbasis under the compact embedding hypothesis |
+| `PolyaCylinders/Main.lean` | Assembly of the six main theorems, including sharpness via cubes, and Dirichlet sharpness on the compact embedding class |
 | `PolyaCylinders/Real.lean` | Finiteness of the endpoints and both strict inequalities over the reals |
 | `verification/Audit.lean` | Guarded `#print axioms` checks and `rfl` definitional-equality checks across `PalomarPolyaCylinders`, `PolyaCylinders`, `DirichletHalfOrder`, and `NeumannHalfOrder` |
 
@@ -92,7 +99,7 @@ For Theorem 1.2, [`PolyaCylinders.strict_dirichlet_half_order_riesz_optimal_comp
 
 - **Lean toolchain:** `leanprover/lean4:v4.36.0`
 - **Mathlib:** `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (`v4.36.0`)
-- **Lean-FunctionSpaces:** [`mario-ullrich/Lean-FunctionSpaces`](https://github.com/mario-ullrich/Lean-FunctionSpaces) pinned at `5eadda557e3db231987b9def755695b4a83a89d2` (used for `CompactDenseEmbedding` spectral theory and the Rellich compactness theorem on Lipschitz open cubes for Neumann optimality)
+- **Lean-FunctionSpaces:** [`mario-ullrich/Lean-FunctionSpaces`](https://github.com/mario-ullrich/Lean-FunctionSpaces) pinned at `5eadda557e3db231987b9def755695b4a83a89d2` (used for `CompactDenseEmbedding` spectral theory and for Rellich compactness on the cubes witnessing both sharp constants)
 - **Axioms used:** `[propext, Classical.choice, Quot.sound]` only (verified by `verification/Audit.lean`).
 
 ## Verification and reproduction

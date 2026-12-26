@@ -12,7 +12,8 @@ public import DirichletHalfOrder.ScalarLine
 /-!
 # Proofs of the scalar line-integral bounds (`lem:overlap`, `lem:u`, `lem:t`)
 
-This module proves the remaining bounds of Section 4:
+The estimates on `Uint` and `Tint` enter the comparison in `SectionWeight.lean`.
+
 * `Uint_div_sq_le`: `U(r) / r² ≤ c I(w) + (ω² - c) H(w)` for `0 < w = r/2 < 1` (`lem:overlap`).
 * `Uint_div_sq_le_poly`: `U(r) / r² ≤ c (-log w - l) + b_2 l² + b_3 l³` (`lem:u`).
 * `Tint_div_sq_le_Pstar` and `Tint_le_out`: mixed integral bounds (`lem:t`).

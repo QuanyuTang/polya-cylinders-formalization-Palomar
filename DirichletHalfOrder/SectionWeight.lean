@@ -5,7 +5,7 @@ public import DirichletHalfOrder.ScalarLineProofs
 public import DirichletHalfOrder.SectionPointwise
 
 /-!
-# Unconditional scalar comparison and weight matrix for Section 8
+# Unconditional scalar comparison and weight matrix for the section estimate
 
 This module combines:
 1. `Fint_ge_Wfun`: the unconditional scalar comparison

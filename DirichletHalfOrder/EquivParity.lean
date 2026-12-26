@@ -9,15 +9,11 @@ public import DirichletHalfOrder.FreudenthalInterp
 public import DirichletHalfOrder.MatrixCalc
 
 /-!
-# Equivariant continuation under row sign changes (`lem:zero`)
+# Lower triangular coordinates and row sign changes (`lem:zero`)
 
-This module proves `equivariant_zero_exists`:
-For `N ≥ 1`, a positive definite symmetric `G : Matrix (Fin N) (Fin N) ℝ`, `c > 0`,
-and a continuous map `F : L_tr → Sym_N` satisfying:
-* `F (signDiag s * B) = signDiag s * F B * signDiag s` for every `s : Fin N → Bool`,
-* `(F B) i i > 0` whenever row `i` of `B` vanishes,
-* `(F B).trace < 0` whenever `frobNorm B ≥ R` (for some `R > 0`),
-there exists a lower triangular `B` with `frobNorm B < R` and `F B = 0`.
+`packLow` and `unpackLow` identify lower triangular matrices with coordinate vectors.
+This module describes the sign action and the pairing of simplex facets used in the
+parity argument. The theorem `equivariant_zero_exists` is proved in `EquivParityFinal.lean`.
 -/
 
 @[expose] public section

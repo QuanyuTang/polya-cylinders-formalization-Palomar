@@ -12,16 +12,12 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
-# Resolvents and divided differences (`sec:res`)
+# Scalar resolvents and divided differences (`sec:res`)
 
-This module formalizes Section 7 of the paper:
-* `def:res`: `R_s = (I - 2sT + s²I)⁻¹`, `h_s = (2T - sI) R_s`, `q = ∫ R_s dμ_s`,
-  `f = ∫ h_s dμ_s`, `M = 2q`, `J(s, v) = (1 - sv)⁻¹`, `α = 2/π`, `dμ_s = ds / π`.
-* `lem:endpoint`: `∬ J(s,v) (p(s) - p(v))/(s - v) dμ_s dμ_v = (p(1) - p(-1))/4`
-  and `∬ J dμ_s dμ_v = 1/2`.
-* `lem:res`: `q² = (I - T²)⁻¹ / 4`, `M = (I - T²)⁻¹/²`, `f² - q² = 2 ∬ J R_s - I`,
-  and `Df(T)[H] = 2 ∫ R_s H R_s dμ_s`.
-* `lem:ddhilb`: Hilbert-space divided-difference inequality.
+`rScal_divDiff` and `hScal_divDiff` give the scalar resolvent identities.
+For `J(s,v) = (1 - sv)⁻¹` with measure `ds dv / π²` on `(-1,1)²`, `endpoint_identity`
+integrates the divided difference of a continuously differentiable function against
+`J`, giving `(p(1) - p(-1))/4`. Taking `p` to be the identity gives `integral_Jker_div_pi_sq`.
 -/
 
 @[expose] public section

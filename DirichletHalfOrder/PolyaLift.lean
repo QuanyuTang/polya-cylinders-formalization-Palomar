@@ -7,17 +7,12 @@ public import DirichletHalfOrder.Constants
 public import DirichletHalfOrder.LatticeCount
 
 /-!
-# Abstract lifting from half-order Riesz bound to strict Dirichlet Pólya inequalities
+# From half-order Riesz means to strict Dirichlet Pólya inequalities
 
-This module proves the pure algebraic/analytic implications of Section 12 (`thm:polya`):
-* `count_le_riesz`: if `λ_O` is the multiset of sums `λ_j(Ω) + (π (n+1) / ℓ)²`,
-  then `N_O(L) ≤ (ℓ / π) R_Ω(L)` (`lem:count`).
-* `polya_count_of_riesz`: `R_Ω(L) < C_d |Ω| L^{(d+1)/2}` implies
-  `N_O(L) < W_{d+1} |O| L^{(d+1)/2}`.
-* `polya_equiv_of_spectrum`: for any positive nondecreasing sequence `λ_k → ∞` and `V > 0`,
-  `(∀ L > 0, N(L) < W_{d+1} V L^{(d+1)/2}) ↔ (∀ k ≥ 1, λ_k > 4π² (k / (ω_{d+1} V))^{2/(d+1)})`.
-* `riesz_constant_optimal_of_cube` and `polya_constants_optimal_of_cube`:
-  optimality from `lem:cube`.
+`product_count_le_riesz` bounds the number of sums
+`λ_j + (π (m+1) / ℓ)² ≤ L` by `(ℓ / π) R(L)`. Including equality here is essential
+for the strict eigenvalue bound. `weyl_count_lt_iff_eig_gt` and `polya_equiv_abstract`
+relate the counting and eigenvalue formulations for ordered spectra.
 -/
 
 @[expose] public section

@@ -6,15 +6,11 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# Matrix calculus and parameterized Picard–Lindelöf ODEs (`lem:calc`, `lem:ode`)
+# Frobenius norm and functional calculus for real symmetric matrices
 
-This module provides reusable matrix analysis lemmas for Section 10:
-* Frobenius inner product and norm on real matrices.
-* Functional calculus `matFun g X` for real symmetric matrices `X`.
-* `lem:calc`: Lipschitz bound `‖g(X) - g(Y)‖_F ≤ L ‖X - Y‖_F` and trace derivative
-  `(d/dx) tr(g(T(x))) = tr(g'(T(x)) T'(x))`.
-* `lem:ode`: global existence, uniqueness, and continuous parameter dependence for
-  `T' = F(x, T, p)`, `T(a) = T_a` under uniform bounds and global Lipschitz condition in `T`.
+`frobNorm_symMatFun_sub_le` transfers a scalar Lipschitz estimate to matrices.
+`abs_trace_symMatFun_taylor_le` bounds the quadratic remainder in the trace expansion.
+The differential equation results are in `ODE.lean`.
 -/
 
 @[expose] public section

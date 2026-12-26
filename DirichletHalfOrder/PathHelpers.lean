@@ -11,7 +11,8 @@ public import DirichletHalfOrder.Parity
 /-!
 # ODE truncation spline, matrix Lipschitz bounds, and trial triangularity (`sec:path`)
 
-This module provides the self-contained building blocks for Section 10 (`Path.lean`):
+These bounds are used in the shooting argument in `Path.lean`.
+
 * `truncFun ρ`: odd, `C¹`, monotone, `1`-Lipschitz truncation `ℝ → [-(1+ρ)/2, (1+ρ)/2]`
   equal to `id` on `[-ρ, ρ]`, with `|truncFun ρ t| ≤ (1 + ρ) / 2 < 1` everywhere.
 * `truncCap ρ = (1 + ρ) / 2`.
@@ -19,9 +20,8 @@ This module provides the self-contained building blocks for Section 10 (`Path.le
   `truncFun_ge_of_ge`, `truncFun_le_of_le`, `truncFun_hasDerivAt`, `truncFun_continuous`.
 * `truncMat ρ T hT`: spectral truncation `symMatFun (truncFun ρ) T hT`, uniformly bounded in
   spectrum by `truncCap ρ < 1` and `1`-Lipschitz in Frobenius norm.
-* `mFun ρ t = (√(1 - (truncFun ρ t)²))⁻¹`: `C¹`, globally bounded and globally Lipschitz.
+* `mFun_trunc_lip` bounds the variation of `(√(1 - (truncFun ρ t)²))⁻¹`.
 * `matM_trunc_lip`: uniform Frobenius Lipschitz bound on `M(ϑ_ρ(T))`.
-* `matRes_trunc_lip`: uniform Frobenius Lipschitz bound on `R_s(ϑ_ρ(T))`.
 * `trial_triangularity_le`: `eq:trial` from `AdmissibleSystem.energy_le` and antitonicity of `ℓ`.
 -/
 

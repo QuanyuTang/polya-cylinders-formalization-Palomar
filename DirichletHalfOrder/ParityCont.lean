@@ -9,20 +9,11 @@ public import Mathlib.Data.Fintype.Perm
 public import DirichletHalfOrder.Parity
 
 /-!
-# Equivariant continuation under row sign changes (`lem:grid`, `lem:bottom`, `lem:parity`)
+# Tools for equivariant continuation (`lem:grid`, `lem:bottom`, `lem:parity`)
 
-This module formalizes Section 9 of the paper:
-* `mvPoly_not_vanish_box`: a nonzero multivariate real polynomial (represented inductively)
-  does not vanish on any nonempty open box.
-* `exists_unique_zero_of_contraction`: Banach contraction on a closed ball for `lem:bottom`.
-* `freudenthal_parity_even`: the combinatorial double-counting lemma: in any finite set of
-  `(p+1)`-simplices with an even-degree incidence graph (each simplex orbit hits 2 zero-facets,
-  each interior facet orbit hits 2 simplices, each boundary facet orbit hits 1 simplex),
-  the number of boundary facet orbits is even.
-* `parity_continuation`: main theorem `lem:parity` — if `H : Ltr × [0, 1] → Sym_N` is continuous,
-  `G`-equivariant (`H(JB, s) = J H(B, s) J`), has compact zero set in the free region
-  (all rows of `B` nonzero), and its zeros at `s = 0` form one regular `G`-orbit, then
-  `H(B, 1) = 0` for some `B`.
+`even_boundary_of_incidence` gives the parity count by double counting incidences.
+This module also proves a polynomial nonvanishing result, a fixed point theorem on
+a closed ball and estimates for the reflected Freudenthal triangulation.
 -/
 
 @[expose] public section

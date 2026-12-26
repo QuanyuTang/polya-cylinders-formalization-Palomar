@@ -5,7 +5,7 @@ public import DirichletHalfOrder.SectionAlgebra
 public import DirichletHalfOrder.Resolvent
 
 /-!
-# Pointwise and matrix-resolvent identities for Section 8 (`lem:res`, `lem:tests`, `lem:comm`, `prop:section`)
+# Pointwise and matrix-resolvent identities for the section estimate (`lem:res`, `lem:tests`, `lem:comm`, `prop:section`)
 
 This module proves:
 * `section_mixed_pointwise_ge`: exact pointwise square completion in `prop:section`:
@@ -14,10 +14,8 @@ This module proves:
 * `comm_square_complete`: the exact double square completion of `lem:comm`:
   `‖X - α H₀‖² + 2 ‖V - H₀/2‖² - 2 ω ⟨X, W⟩ - (1/9) ⟨X + V, D₁⟩`
   `≥ -2 ω α ⟨H₀, W⟩ - ω² ‖W‖² - ((α + 1/2)/9 ⟨H₀, D₁⟩ + (ω/9) ⟨W, D₁⟩ + (1/216) ‖D₁‖²)`.
-* `three_tests_alg`: exact combination of the three square-completion pairs of `lem:tests`.
 * `matRes`, `matH`, `matQ`, `matM`, `matF`: symmetric matrix resolvents via `symMatFun`,
-  proving `matQ_sq_eq`, `matM_ge_one`, `matM_isSymm`, `matRes_ge_quarter`,
-  and `matRes_diff_eq` (`R_v(X) - R_v(Y) = 2 v R_v(X) (X - Y) R_v(Y)`).
+  with `matM_isHermitian`, `matRes_ge_quarter` and `matRes_sub_eq` (`R_v(X) - R_v(Y) = 2 v R_v(X) (X - Y) R_v(Y)`).
 -/
 
 @[expose] public section

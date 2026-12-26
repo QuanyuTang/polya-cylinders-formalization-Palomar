@@ -5,7 +5,8 @@ public import DirichletHalfOrder.MatrixCalc
 /-!
 # Path cost and endpoint algebraic inequalities (`lem:pathcost`, `lem:endpath`, `prop:shoot`)
 
-This module proves the pure matrix inequalities of Sections 10–11:
+The following estimates control the matrix path and its endpoint terms.
+
 * `rectFrobInner`, `rectFrobNormSq`: Frobenius inner product and squared norm on rectangular
   matrices `Matrix (Fin m) (Fin n) ℝ` (agreeing with `frobInner`, `frobNormSq` when `m = n`).
 * `path_cost_bound`: if `K M + M K ⪰ 0`, `‖Λ‖_{op} ≤ 1`, `‖A‖_F ≤ H` (`H ≥ 1`), `η > 0`,

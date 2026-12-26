@@ -5,17 +5,19 @@ public import Mathlib
 /-!
 # Core definitions for the Dirichlet half-order Riesz bound and Pólya inequalities
 
-Statement-side definitions matching `Definition def:dir` of the paper:
-* `L2R n`, `L2 n O`: real `L²(ℝⁿ)` and `L²(O)`.
-* `TestFunction n O u`: `u ∈ C_c^∞(O; ℝ)`.
-* `IsH10Pair n O u g`: `(u, g)` lies in the closure of `{(φ, ∇φ) : φ ∈ C_c^∞(O; ℝ)}`
+The Dirichlet counting function here includes equality at the threshold. It corresponds
+to the auxiliary count in the manuscript's proof of Theorem 1.1.
+
+* `L2R n`, `L2 O`: real `L²(ℝⁿ)` and `L²(O)`.
+* `TestFunction O u`: `u ∈ C_c^∞(O; ℝ)`.
+* `IsH10Pair O u g`: `(u, g)` lies in the closure of `{(φ, ∇φ) : φ ∈ C_c^∞(O; ℝ)}`
   in `L²(ℝⁿ) × L²(ℝⁿ; ℝⁿ)`.
-* `dirichletEnergy n O u`: `∫_O |∇u|²` (as an `ENNReal`, taking value `⊤` if `u ∉ H¹₀(O)`).
-* `rayleigh n O u`: `dirichletEnergy n O u / ‖u‖₂²`.
-* `dirichletEigenvalue n O k`: `k`-th Dirichlet eigenvalue `λ_k(O)` (1-indexed for `k ≥ 1`)
+* `dirichletEnergy O u`: `∫_O |∇u|²` (as an `ENNReal`, taking value `⊤` if `u ∉ H¹₀(O)`).
+* `rayleigh O u`: `dirichletEnergy O u / ‖u‖₂²`.
+* `dirichletEigenvalue O k`: `k`-th Dirichlet eigenvalue `λ_k(O)` (1-indexed for `k ≥ 1`)
   by Courant–Fischer min–max.
-* `dirichletCount n O L`: `N_O(L) = #{j ≥ 1 : λ_j(O) ≤ L}`.
-* `dirichletRieszMean n O L`: `R_O(L) = ∑_{j ≥ 1} √((L - λ_j(O))_+)`.
+* `dirichletCount O L`: `N_O(L) = #{j ≥ 1 : λ_j(O) ≤ L}`.
+* `dirichletRieszMean O L`: `R_O(L) = ∑_{j ≥ 1} √((L - λ_j(O))_+)`.
 * `unitBallVolume n`: `ω_n = |B_1^n|`.
 * `weylConstant n`: `W_n = ω_n / (2π)^n`.
 * `rieszConstant d`: `C_d = π W_{d+1}`.

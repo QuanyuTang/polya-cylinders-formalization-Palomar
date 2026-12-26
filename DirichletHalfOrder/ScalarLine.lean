@@ -6,14 +6,11 @@ public import DirichletHalfOrder.Constants
 /-!
 # Scalar constants and line integrals (`sec:line`)
 
-This module formalizes Section 4 of the paper:
-* `def:line`: rational constants `ω = 17/16`, `β = 495/1000`, `κ = 873/1000`,
-  `γ = 1/100`, `c = 3/17`, and the line integrals `V(r)`, `T(r)`, `U(r)`, `F(r)`.
-* `lem:overlap`: `F(0) = 0`, closed form of `V(r)`, `U(r) = 0` for `r ≥ 2`,
-  and `U(r) / r² ≤ c I(w) + (ω² - c) H(w)` for `0 < w = r/2 < 1`.
-* `lem:u`: `U(r) / r² ≤ c (-log w - l) + b_2 l² + b_3 l³` for `0 < w = r/2 ≤ 1`, `l = 1 - w`.
-* `lem:t`: bounds `T(r) / r² ≤ P_*(w)` for `w ≤ 1` and
-  `T(r) ≤ (3π/16) w⁻¹ + (T_* - 3π/16) w⁻³` for `w ≥ 1`.
+The formal comparison uses the auxiliary parameters `ω = 17/16`, `β = 495/1000`,
+`κ = 873/1000`, `γ = 1/100` and `c = 3/17`. This module defines the integrals
+`Vint`, `Tint`, `Uint` and their combination `Fint`. It proves `Vint_eq`,
+`Uint_eq_zero_of_ge_two` and `Fint_zero`. Bounds on `Uint` and `Tint` are in
+`ScalarLineProofs.lean`.
 -/
 
 @[expose] public section

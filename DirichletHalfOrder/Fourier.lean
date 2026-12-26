@@ -6,16 +6,11 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import DirichletHalfOrder.Defs
 
 /-!
-# Fourier convention, smooth test density, and Hilbert–Schmidt operators
+# Fourier convention, smooth test functions and operator bounds
 
-This module formalizes Section 2 of the paper (`lem:fourier`, `lem:dense`, `lem:hs`):
-* `fourierBar`, `fourierBarInv`: Fourier transform scaled to the paper's convention
-  `ξ ↦ ∫ e^{-i ξ·y} g(y) dy` and inverse `y ↦ (2π)^{-n} ∫ e^{i ξ·y} h(ξ) dξ`.
-* `fourierBar_eq_fourierIntegral`: exact relation to Mathlib's `Real.fourierIntegral`.
-* `ae_eq_zero_of_orthogonal_test`: if `h ∈ L²(O; ℝ)` is orthogonal to every `φ ∈ C_c^∞(O; ℝ)`
-  on an open set `O ⊆ ℝⁿ` of finite measure, then `h = 0` (`lem:dense`).
-* `testFunction_dense`: density of `C_c^∞(O; ℝ)` in `L²(O; ℝ)` (`lem:dense`).
-* `hsNormSq`, `hsNormSq_op_norm_le`: Hilbert–Schmidt norm and operator norm bound (`lem:hs`).
+`fourierBar` uses the phase `exp(-i ξ·y)` and `fourierBarInv` the inverse factor
+`(2π)^{-n}`. The module also proves `ae_eq_zero_of_orthogonal_test` for real
+`L²` functions and the operator norm estimate `op_norm_sq_le_hs_sum`.
 -/
 
 @[expose] public section

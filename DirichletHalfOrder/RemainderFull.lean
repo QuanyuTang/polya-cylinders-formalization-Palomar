@@ -10,7 +10,8 @@ public import DirichletHalfOrder.Remainder
 /-!
 # Positive remainder kernel on lines (`def:radial`, `lem:cos`, `lem:trans`, `lem:lines`, `lem:meas`)
 
-This module completes the 1D harmonic analysis of Section 6:
+We construct a probability density for the one-dimensional translation estimate.
+
 * `g1D u = max (1 - u²) 0` and its global autocorrelation identity
   `psiFun_abs_eq_conv`: `∫_ℝ g1D (z - t) * g1D (z + t) dz = (16 / 15) * psiFun |t|` for all `t : ℝ`.
 * `g1DHat y = ∫_{-1}^1 (1 - u²) cos(y u) du`, with exact closed form

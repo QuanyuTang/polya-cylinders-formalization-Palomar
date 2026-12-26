@@ -8,11 +8,12 @@ public import NeumannHalfOrder.LineODE
 public import NeumannHalfOrder.LineAsymp
 
 /-!
-# The direct first trace inequality and trace comparison
+# A variational trace inequality and comparison with the Neumann Riesz mean
 
-This module formalizes Appendix A (`lem:wronskian`, `lem:boundary`, `lem:zeros`,
-`lem:complement`, `lem:crossing`, `lem:order`, `lem:max`, `thm:direct`) and the
-transfer / trace comparison lemmas (`lem:transfer`, `lem:termwise`, `thm:trace`).
+`direct_trace_family` uses the scattering estimates to construct a finite orthonormal
+family satisfying `HasFamily P 0`. For a trial map with the required norm and energy
+bounds, `termwise_trace_comparison` transfers this estimate by the min–max principle.
+The resulting `trace_comparison` gives `-Re ∫ tr U ≤ 4 R_Ω(L)`.
 -/
 
 @[expose] public section

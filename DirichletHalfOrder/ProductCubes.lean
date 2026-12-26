@@ -11,7 +11,8 @@ This module wires `ProductBasis.product_dirichletEigenbasis` into `PolyaLift.pro
 and `Product.{polya_count_optimal_of_cube, riesz_optimal_of_cube}` to prove:
 * `dirichletCount_cylinder_le_riesz`: `N_{Ω × (a, a+ℓ)}(L) ≤ (ℓ / π) R_Ω(L)` (`lem:count`).
 * `dirichletCount_openCube_eq`: `N_{(0, s)^n}(1) = #(posLatticeBall n (s / π))` (`lem:cube`).
-* `dirichlet_riesz_optimal`, `dirichlet_polya_count_optimal`, `dirichlet_polya_eigenvalue_optimal`,
+* `strict_dirichlet_half_order_riesz_optimal`, `strict_dirichlet_polya_count_optimal`,
+  `strict_dirichlet_polya_eigenvalue_optimal`,
   `dirichlet_polya_equiv_of_open`.
 -/
 

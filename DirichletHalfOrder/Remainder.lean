@@ -10,7 +10,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-!
 # Positive remainder on a section (`def:radial`, `lem:cos`, `lem:trans`, `lem:meas`)
 
-This module proves the core analytic identities of Section 6:
+The scalar identities below lead to the kernel construction in `RemainderFull.lean`.
+
 * `psiFun u = max (1 - u) 0 ^ 3 * (1 + 3 * u + u ^ 2)`.
 * `psiFun_conv_eq`: for `0 ≤ t ≤ 1`,
   `∫_{t-1}^{1-t} (1 - (z - t)²)(1 - (z + t)²) dz = (16 / 15) * psiFun t`.
@@ -19,7 +20,7 @@ This module proves the core analytic identities of Section 6:
 * `phi_representation_1d`: for `s ≥ 0`,
   `φ(s) = (4 / 5) * (ψ(s) + ∫_0^1 t³ ψ(s / t) dt)` (the `m = 1` case of `eq:representation`,
   and the ODE basis for general `m ≥ 1`).
-* `indicator_shift_sq_le`: pointwise `|χ(x + z) - χ(x)|² ≤ |χ(x + z) - χ(x + (1-σ)z)|² + |χ(x + (1-σ)z) - χ(x)|²`
+* `indicator_diff_sq_le`: pointwise `|χ(x + z) - χ(x)|² ≤ |χ(x + z) - χ(x + (1-σ)z)|² + |χ(x + (1-σ)z) - χ(x)|²`
   for any `{0, 1}`-valued indicator function `χ` (`lem:trans`).
 * `remainder_weight_bounds`: `0 ≤ min (r² / k²) 1 ≤ 1` and strict positivity for `r > 0, k > 0` (`lem:meas`).
 -/

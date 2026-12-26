@@ -4,10 +4,10 @@ public import Mathlib
 public import NeumannHalfOrder.Defs
 
 /-!
-# Cosine orthonormal basis and weak endpoint identity on `(0, ℓ)`
+# Cosine orthonormal basis on `(0, ℓ)`
 
-This module formalizes Section 6 (items `def:cos`, `lem:cos`, `lem:endpoint`) completely
-sorry-free:
+The weak endpoint identity `cosFun_weak_endpoint` is proved in `DimensionOne.lean`.
+
 * `cosFun ℓ r`: `c_0(t) = ℓ^{-1/2}`, `c_r(t) = √(2/ℓ) cos(π r t / ℓ)` for `r ≥ 1`.
 * `cosEig ℓ r`: `ν_r = (π r / ℓ)²`.
 * `integral_cosFun_mul_cosFun`: `L²((0, ℓ))` orthonormality (`lem:cos`).

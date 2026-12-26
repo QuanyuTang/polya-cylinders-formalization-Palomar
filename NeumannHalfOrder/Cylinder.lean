@@ -8,19 +8,15 @@ public import NeumannHalfOrder.DimensionOne
 public import NeumannHalfOrder.Spectral
 
 /-!
-# Cylinders, product spectrum, and strict Neumann Pólya inequalities
+# Cylinders, product spectrum and Neumann counts
 
-This module formalizes Section 7 (`lem:average-weak`, `lem:geometry`, `lem:product`,
-`lem:ceil`, `thm:cyl`):
-* `cylinder_isBoundedLipschitzOpen`: if `Ω ⊂ ℝ^d` is a nonempty bounded Lipschitz open set and
-  `ℓ > 0`, then `D = Ω × (0, ℓ) ⊂ ℝ^{d+1}` is a nonempty bounded Lipschitz open set of volume
-  `ℓ |Ω|` (Lemma `lem:geometry`).
-* `cylinder_eigenbasis`: product Neumann eigenbasis `w_{jr}(x, t) = e_j(x) c_r(t)` with
-  eigenvalues `μ_j(Ω) + (π r / ℓ)²` (Lemma `lem:product`).
-* `cylinder_count_eq_sum_ceil`:
-  `N_D(L) = ∑_{j ∈ J_Ω(L)} ⌈(ℓ/π) √(L - μ_j(Ω))⌉ ≥ (ℓ/π) R_Ω(L)` (Lemma `lem:ceil`).
-* `strict_neumann_polya_cylinder_count` and `strict_neumann_polya_cylinder_eigenvalue`
-  (Theorem `thm:cyl`).
+For a bounded open base with an ordered Neumann eigenbasis,
+`cylinder_count_ge_riesz_of_eigenbasis` constructs the product basis with eigenvalues
+`μ_j(Ω) + (π r / ℓ)²`, where `j, r ≥ 0`. Counting modes strictly below `L` gives
+`N_D(L) ≥ (ℓ / π) R_Ω(L)` for `D = Ω × (0, ℓ)`.
+
+`cylinder_count_ge_riesz` specializes the bound to bounded Lipschitz open sets.
+`PolyaCylinders.Main` uses the eigenbasis version under the compact embedding hypothesis.
 -/
 
 @[expose] public section

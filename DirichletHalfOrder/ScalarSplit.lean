@@ -8,13 +8,9 @@ public import DirichletHalfOrder.ScalarLine
 /-!
 # A scalar inequality for split translations (`sec:scalar`)
 
-This module formalizes Section 5 of the paper:
-* `def:mixture`: `φ(u) = (1 - u)_+³ (1 + 3u)`, `a_0 = 18/11`, `b_0 = 9/20`,
-  `A_0`, `t_0`, `x_0`, expectation `EE`, operator `TT`, scale mixture `G`, `W = TT G`.
-* `lem:scaleintegral`: explicit polynomial-log formula `J(u)` with `G = J` on `[0, 1]`,
-  `0 ≤ G(u) - J(u) ≤ 6 (u - 1)³` on `(1, 11/9]`, and `∫_0^1 G(v) dv = (2/5)(A_0 - t_0/6)`.
-* `lem:poly`: polynomial certificate `Q(w) ≥ w⁴/60 + (1 - 2w)² (0.006 + 0.0225 w - 0.016 w²)`.
-* `lem:short`, `lem:long`, `prop:comparison` (using `lem:u` and `lem:t`).
+The scale mixture `Gfun` and its transform `Wfun` are used in `ScalarSplitProofs.lean`.
+The explicit formula `Jfun` agrees with `Gfun` on `[0,1]`. For `1 < u ≤ 11/9`,
+`Gfun_sub_Jfun_bounds` controls their difference by `6 (u - 1)³`.
 -/
 
 @[expose] public section

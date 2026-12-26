@@ -8,15 +8,16 @@ public import NeumannHalfOrder.LinePotential
 /-!
 # Transverse frequencies, shifted lattice, and strictness of the shifted bound
 
-This module formalizes Sections 4 and 5 (`def:lattice`, `lem:waves`, `def:trial`,
-`lem:trace-slice`, `lem:trial`, `prop:shift`, `lem:average`, `lem:strict-shift`, `prop:high`):
+The shifted lattice sums and plane waves are used in `Slice.lean`.
+
 * `shiftedMom h θ k = θ + h • k`
 * `activeSet h L θ = {k ∈ ℤ^n : |θ + h k|² < L}`
 * `shiftedSum h L θ = ∑_{k ∈ S(θ)} (L - |θ + h k|²)`
 * `continuous_shiftedSum`, `shiftedSum_periodic`, `shiftedSum_average` (`lem:average`).
 * `exists_strict_shift`: some `θ ∈ [-h/2, h/2)^n` satisfies `F(θ) > F̄` (`lem:strict-shift`).
 * `planeWave`, `planeWave_orthonormal` (`lem:waves`).
-* `slicePotential`, `slicePotential_trace` (`def:trial`, `lem:trace-slice`).
+
+The matrix potential and the trial map are constructed in `Slice.lean`.
 -/
 
 @[expose] public section

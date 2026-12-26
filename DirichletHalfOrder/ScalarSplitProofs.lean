@@ -8,13 +8,14 @@ public import DirichletHalfOrder.ScalarSplit
 /-!
 # Short translations, long translations, and scalar comparison (`lem:short`, `lem:long`, `prop:comparison`)
 
-This module finishes Section 5 of the paper:
+Both estimates assume the indicated bounds for the line integrals.
+
 * `Fint_ge_Wfun_short`: for `0 ≤ r ≤ 2`, `F(r) ≥ W(r / a_0) + γ r²` (`lem:short`),
   given the overlap bound `lem:u` and mixed bound `lem:t` (in-range).
 * `Fint_ge_Wfun_long`: for `r ≥ 2`, `F(r) ≥ W(r / a_0) + γ` (`lem:long`),
   given the mixed bound `lem:t` (out-of-range).
-* `Fint_ge_comparison`: for every `r ≥ 0`,
-  `F(r) ≥ γ min(r², 1) + ∫ 𝔼[1 + φ(r/t) - φ(σ r/t) - φ((1-σ) r/t)] dν(t)` (`prop:comparison`).
+
+`SectionWeight.lean` supplies these bounds and combines the cases in `Fint_ge_Wfun`.
 -/
 
 @[expose] public section
