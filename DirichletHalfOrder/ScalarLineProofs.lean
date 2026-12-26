@@ -921,14 +921,8 @@ theorem hasDerivAt_Rfun {w : ℝ} (hw0 : 0 < w) (hw1 : w < 1) :
     rw [smul_eq_mul, abs_of_pos hs0]; dsimp only [f, g]
     rw [show s ^ 2 / (s * y) = s / y by field_simp [hs0.ne', hy0.ne']]
     field_simp [hs0.ne', hy0.ne']
-  -- Better: use `Iint_eq_subst` with `x = w + (1 - w) t`? Wait — for `s` near `w`,
-  -- differentiate `F_s(t) = ∫_s^1 ...` via `Iint s = ∫_0^1 (1-s) f(s, s+(1-s)t) dt`!
-  -- Wait: on `s ∈ (a, b)` and `t ∈ (0, 1)`, let `x(s, t) = s + (1 - s) t`!
-  -- Then `1 - x = (1 - s)(1 - t)`, `1 - s²/x = (x - s²)/x = (1-s)(s + t)/x`!
-  -- OH!! WHAT A MIRACLE!!
-  -- `√(1 - x) √(1 - s²/x) = (1 - s) √((1 - t)(s + t) / (s + (1 - s) t))`!
-  -- So `Iint s = (1 - s)² ∫_0^1 √((1 - t)(s + t)) / (s + (1 - s) t)^{3/2} dt`!!
-  -- No boundary dependence at ALL, completely smooth in `s ∈ (a, b)` uniformly for `t ∈ [0, 1]`!
+  -- Substitute x = s + (1 - s)t to integrate over a fixed interval before
+  -- differentiating with respect to s.
   let K (s t : ℝ) : ℝ :=
     (1 - s) ^ 2 * Real.sqrt ((1 - t) * (s + t)) / (s + (1 - s) * t) ^ ((3 : ℝ) / 2)
   have hI_K : ∀ s ∈ Set.Ioo a b, Iint s = ∫ t in Set.Ioo (0 : ℝ) 1, K s t := by
@@ -1179,7 +1173,7 @@ theorem hasDerivAt_Rfun {w : ℝ} (hw0 : 0 < w) (hw1 : w < 1) :
     refine hd_int.congr_of_eventuallyEq ?_
     filter_upwards [isOpen_Ioo.mem_nhds ⟨haw, hwb⟩] with s hs
     exact hI_K s hs
-  -- Identify `∫ K' w t + 1/w - 1 = -(1-w) ∫ Dker (1-w) t`!
+  -- Combine the derivative of the integral with the logarithmic and linear terms.
   have hd_R : HasDerivAt Rfun ((∫ t in Set.Ioo (0 : ℝ) 1, K' w t) + w⁻¹ - 1) w := by
     unfold Rfun
     have hlog := Real.hasDerivAt_log hw0.ne'
@@ -1187,62 +1181,13 @@ theorem hasDerivAt_Rfun {w : ℝ} (hw0 : 0 < w) (hw1 : w < 1) :
       ((hasDerivAt_id w).const_sub 1).congr_deriv (by ring)
     exact ((hd_I.add hlog).add hlin).congr_deriv (by ring)
   refine hd_R.congr_deriv ?_
-  -- Express `1/w - 1 = ∫_0^1 (1 - w) / (w + (1 - w) t) dt`... wait:
-  -- Recall `-I'(w) - (1-w)/w = ∫_w^1 w √(1-x) / (x² √(1-w²/x)) dx`
-  -- Let's match `K' w t` directly against `w * (1-w) * √(1-t) / (2 * (w+t)^{1/2} * x^{3/2})` + boundary!
   set l := 1 - w
   have hl0 : 0 < l := sub_pos.mpr hw1
   have h1_w : w⁻¹ - 1 = l / w := by simp only [l]; field_simp [hw0.ne']
   have h_ibp : (∫ t in Set.Ioo (0 : ℝ) 1, K' w t) + l / w =
       -(l * ∫ t in Set.Ioo (0 : ℝ) 1, Dker l t) := by
-    -- Rewrite `∫_0^1 Dker l t dt` back as `∫_0^1 √(1-t) √(w+t) / (l (w+(1-w)t)^{1/2} ...)`
-    -- Actually, by the exact identity `f(t) = (1-w) * √((1-t)/(w+t)) / (w+(1-w)t)^{1/2}`:
-    -- `d/dt [ -2 (1-w)² √((1-t)(w+t)) / (w+(1-w)t)^{1/2} ]`... let's check the paper's proof!
-    -- Paper: `I'(w) = -l/w - ∫_w^1 w √(1-x) / (x² √(1-w²/x)) dx`.
-    -- Putting `x = w + l t` gives `∫_w^1 w √(1-x) / (x² √(1-w²/x)) dx = l ∫_0^1 w √(1-t) / (x^{3/2} √(w+t)) dt`!
-    -- And `l / w - l ∫_0^1 Dker l t dt = ...`!
-    -- Wait: let's check the identity at `t`:
-    -- `-R'(w) = ∫_w^1 Pw w z / (1 - w z) dz = l ∫_0^1 D(l, t) dt`
-    -- `= ∫_w^1 w √(1-x) / (x² √(1-w²/x)) dx` via `x = w / z`!
-    -- Let's check that! Under `x = w / z`: `1 - w z = 1 - w² / x`, `1 - w / z = 1 - x`,
-    -- `dz / (1 - w z) = (-w/x²) dx / (1 - w²/x)`, so `Pw w z dz / (1 - w z) = w √(1-x) / (x² √(1-w²/x)) dx`!
-    -- SO: we just need `∫_0^1 K' w t dt = -l/w - l ∫_0^1 Dker l t dt`!
-    -- Subtract the term `T2 = l² √(1-t) / (2 √(w+t) x^{3/2})` (which has `l - w = 1 - 2w`? Wait:
-    -- notice `l ∫_0^1 Dker l t dt` equals `∫_0^1 l w √(1-t) / (√(w+t) x^{3/2}) dt`!
-    -- Let's check the exact difference `K' w t + l w √(1-t) / (√(w+t) x^{3/2})`!)
-    -- Compute it! Write `x = w + l t`, `a = 1 - t`, `b = w + t`, so `x = w a + b`:
-    -- `K' w t + l w √a / (√b x^{3/2}) = l √a / (2 √b x^{5/2}) * [ -4 b x + l x - 3 l a b + 2 w x ]`!
-    -- Wait: what is the antiderivative of `K' w t + l w √a / (√b x^{3/2})`?
-    -- Check `G(t) = -l √a √b / (x^{1/2})`!
-    -- `G'(t) = -l [ (a-b)/(2√a√b) / x^{1/2} - l √a√b / (2 x^{3/2}) ]`
-    -- Wait, with `x^{-1/2}`: at `t = 0`, `G(0) = -l √(1·w) / √w = -l` (not `-l/w`).
-    -- With `x^{-3/2}`: `G(0) = -l √w / w^{3/2} = -l / w`, `G(1) = 0`!
-    -- `G(1) - G(0) = 0 - (-l/w) = l/w`! So try `H(t) = l √a √b / x^{3/2}`:
-    -- Wait, `H(0) = l/w`, `H(1) = 0`, so `∫_0^1 H'(t) dt = -l/w`!
-    -- Let's check `H'(t)` with `x = w + l t`, `a = 1 - t`, `b = w + t`:
-    -- `a' = -1`, `b' = 1`, `x' = l`.
-    -- `H'(t) = l [ (a - b) / (2 √a √b x^{3/2}) - 3 l √a √b / (2 x^{5/2}) ]`.
-    -- We need `K' w t + l w √a / (√b x^{3/2}) - H'(t) = 0`!
-    -- Let's factor out `l / (2 √a √b x^{5/2})`:
-    -- From `K' w t`: `a * (-4 b x + l x - 3 l a b)`
-    -- From `+ l w √a / (√b x^{3/2})`: `+ 2 w a x`
-    -- From `- H'(t)`: `- (a - b) x + 3 l a b`
-    --WAIT: `K' w t` has `1 - s` in front, `t ∈ (0,1)` has `w+t` and `1-t`!
-    -- Check the coefficient of `x`:
-    -- `a * (-4b + l + 2w) - (a - b) = a(-4b + 1 + w) - a + b = a(-4b + w) + b`.
-    -- Not zero! Because `K(s, t)` has `(1 - s)^2 = l^2` and `x = w + l t`!
-    -- Check `H(t) = l √(1 - t) √(w + t) / x^{3/2}` vs `H(t) = -l (1-t) √(w+t) / ...` — oh! We got `x = w + l t`, so the antiderivative is `H(t) = l √((1-t)(w+t)) / x^{3/2} * (1-t)`?
-    -- Wait: let's simply change back to `x`!
-    -- In `I(w) = ∫_w^1 √(1 - x) √(1 - w² / x) / x dx`, the integrand is `F(w, x)`.
-    -- Under `x = w + l t`, `F(w, x) * l = K(w, t)`!
-    -- By the chain rule, `∂_w K(w, t) = l * ∂_w F(w, x) + (1 - t) * l * ∂_x F(w, x) - F(w, x)`
-    -- `= l * ∂_w F(w, x) + ∂_t [ (1 - t) * F(w, x) ]`!!
-    -- OH!! GENIUS!! Look at that:
-    -- `d/dt [ (1 - t) * F(w, w + l t) ] = -F(w, x) + (1 - t) * l * ∂_x F(w, x)`!
-    -- And at `t = 1`: `0`. At `t = 0`: `F(w, w) = √(1 - w) √(1 - w) / w = (1 - w) / w = l / w`!!
-    -- So `∫_0^1 d/dt [(1 - t) F(w, w + l t)] dt = -l / w`!!
-    -- And `l * ∂_w F(w, x) = -l * w √(1 - x) / (x² √(1 - w² / x)) = -l * w √(1-t) / (x^{3/2} √(w+t))`!!
-    -- Let's verify `K' w t - d/dt[(1-t) F(w, w+lt)] = -l w √(1-t) / (x^{3/2} √(w+t))`! It's pure algebra!
+    -- Integrating P' gives the boundary term P 1 - P 0 = -l / w.
+    -- The other term in P' becomes the Dker integral after a change of variables.
     let P (t : ℝ) : ℝ := (1 - t) * (1 - w) * Real.sqrt ((1 - t) * (w + t)) / (w + (1 - w) * t) ^ ((3 : ℝ) / 2)
     have hP_deriv : ∀ t ∈ Set.Ioo (0 : ℝ) 1,
         HasDerivAt P (K' w t + l * w * Real.sqrt (1 - t) / (Real.sqrt (w + t) * (w + l * t) ^ ((3 : ℝ) / 2))) t := by
@@ -1348,30 +1293,8 @@ theorem hasDerivAt_Rfun {w : ℝ} (hw0 : 0 < w) (hw1 : w < 1) :
     have hD_int_eq : ∫ t in Set.Ioo (0 : ℝ) 1,
         l * w * Real.sqrt (1 - t) / (Real.sqrt (w + t) * (w + l * t) ^ ((3 : ℝ) / 2)) =
         l * ∫ t in Set.Ioo (0 : ℝ) 1, Dker l t := by
-      -- Substitute `t ↦ 1 - t`? Even better: substitute `s = w * (1 - t) / (w + l * t)`!
-      -- Check: `1 - s = (w + l t - w + w t) / (w + l t) = t / (w + l t)`!
-      -- `s = w(1-t)/(w+lt)` maps `(0, 1) → (0, 1)` strictly decreasing!
-      -- Wait: `ds = -w dt / (w + l t)²`!
-      -- Check `Dker l s * (-ds) = √(w(1-t)/(w+lt)) / √(...) * w dt / (w+lt)²`!
-      -- Actually `1 - l(1-s) = 1 - l t / (w + l t) = w / (w + l t)`!
-      -- `1 + (1-l)(1-s) = 1 + w t / (w + l t) = (w + t) / (w + l t)`!
-      -- OH!! Look at the cancellation:
-      -- `Dker l s = √(t / (w + l t)) / √(w(w + t) / (w + l t)²) = √t √(w + l t) / √(w (w + t))`!
-      -- Multiply by `|ds| = w dt / (w + l t)²`:
-      -- `Dker l s * |ds| = √w √t / (√(w + t) (w + l t)^{3/2}) dt`!
-      -- That has `s = 1 - (w + l t) / ...`, so `1 - t` becomes `s = t / (w + l t)`!
-      -- Let's check `φ(t) = w(1 - t) / (w + l t)` vs `ψ(t) = t / (w + l t)`!
-      -- At `t = 0`: `ψ(0) = 0`. At `t = 1`: `ψ(1) = 1 / (w + l) = 1`.
-      -- `ψ'(t) = w / (w + l t)²`!
-      -- And `1 - ψ(t) = w(1 - t) / (w + l t)`.
-      -- `1 - l(1 - ψ(t)) = 1 - l w(1 - t) / (w + l t) = (w + l t - l w + l w t) / (w + l t) = w (1 - l + t + l t) / (w + l t)`.
-      -- Try `φ(t) = w(1 - t) / (w + l t)` with `1 - s = t / (w + l t)`:
-      -- Then `1 - l(1 - s) = w / (w + l t)`, `1 + w(1 - s) = (w + t) / (w + l t)`.
-      -- So `Dker l (1 - s)` = `√(w(1-t)/(w+lt)) / √(w(w+t)/(w+lt)²) = √(1-t) √(w+lt) / √(w+t)`!
-      -- Wait: `Dker l s` has `s` in numerator, and `1 - s` in denominator!
-      -- Putting `s = 1 - t / (w + l t) = w(1 - t) / (w + l t)`:
-      -- `Dker l s |ds| = w √(1 - t) / (√(w + t) (w + l t)^{3/2}) dt`!!
-      -- YES! EXACT MATCH!!
+      -- The decreasing substitution s = w(1 - t)/(w + l t) maps (0, 1) onto itself.
+      -- Its absolute derivative is w/(w + l t)².
       let φ (t : ℝ) : ℝ := w * (1 - t) / (w + l * t)
       have himg : φ '' Set.Ioo (0 : ℝ) 1 = Set.Ioo 0 1 := by
         ext s; constructor
@@ -1662,11 +1585,8 @@ theorem Uint_div_sq_le_poly {w : ℝ} (hw0 : 0 < w) (hw1 : w ≤ 1) :
     have hmul := mul_le_mul_of_nonneg_right hdiv (sq_nonneg l)
     rw [div_mul_cancel₀ _ (pow_ne_zero 2 hl0.ne')] at hmul
     linarith
-  -- Step 3: sharper bound on `R(w)` via the chord of `p ↦ ∫_0^1 D(p, t) dt` on `[0, 1]`!
-  -- Actually `D(s, t) ≤ (1 - s) D(0, t) + s D(1, t)` gives `R(w) ≤ (π/4 - 1/2) l² + (1/3 - (π/6 - 1/3)) l³`.
-  -- Check numerically: `log 4 - 1 ≈ 0.3863`, `π/4 - 1/2 ≈ 0.2854`, diff `≈ 0.1009`.
-  -- `1/3 - (π/6 - 1/3) = 2/3 - π/6 ≈ 0.1431 > 0.1009`, so wait: the chord with `D(1,t)=1` is slightly LOOSER than `b_3`!
-  -- So prove `R(1 - l) / l² ≤ (1 - l)(π/4 - 1/2) + l (log 4 - 1)` using `D(p l, t) ≤ (1 - l) D(0, t) + l D(p, t)`!
+  -- Apply the chord bound at p * l between 0 and p, then integrate in p.
+  -- This gives the cubic coefficient from the two endpoint integrals.
   have hR_le : Rfun w ≤ (Real.pi / 4 - 1 / 2) * l ^ 2 + (Real.log 4 - 1 - (Real.pi / 4 - 1 / 2)) * l ^ 3 := by
     -- Compute `∫_0^1 s (∫_0^1 D(s, t) dt) ds = log 4 - 1`!
     have hR_one : ∫ s in (0 : ℝ)..(1 : ℝ), s * ∫ t in Set.Ioo (0 : ℝ) 1, Dker s t = Real.log 4 - 1 := by

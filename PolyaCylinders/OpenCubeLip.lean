@@ -10,12 +10,18 @@ public import DirichletHalfOrder.Product
 Proves `openCube_isBoundedLipschitzOpen`: for every `n ≥ 1` and `s > 0`, the open cube
 `Q_s = (0, s)^n ⊂ ℝ^n` satisfies `NeumannHalfOrder.IsBoundedLipschitzOpen n (openCube n s)`.
 
-At any boundary point `p ∈ ∂Q_s`, let `I = {i | p_i = 0 ∨ p_i = s}` be the nonempty set of
-active coordinates, let `σ_i = 1` if `p_i = 0` and `-1` otherwise, and let
-`e = (√|I|)⁻¹ ∑_{i ∈ I} σ_i e_i`. Then `‖e‖ = 1`, and near `p` (inside `B(p, s/2)`),
-`x ∈ Q_s ↔ φ(x) < ⟪x, e⟫`, where
-`φ(x) = max_{i ∈ I} (⟪x, e⟫ - √|I| σ_i (x_i - p_i))`
-is Lipschitz and invariant under translation along `e`.
+At a boundary point `p ∈ ∂Q_s`, the active coordinates form the nonempty set
+`I = {i | p_i = 0 ∨ p_i = s}`. Set `radFun i = s/2` for `i ∈ I` and
+`radFun i = min(p_i, s - p_i)` otherwise. The chart radius is `r = min_i radFun i > 0`.
+Inside the open ball `B(p, r)`, every inactive coordinate stays in `(0, s)` and each
+active coordinate stays clear of the opposite face. Only the faces through `p` remain
+to be checked.
+
+For `i ∈ I`, set `σ_i = 1` if `p_i = 0` and `σ_i = -1` if `p_i = s`. With the inward
+unit vector `e = (√|I|)⁻¹ ∑_{i ∈ I} σ_i e_i`, the remaining conditions
+`σ_i (x_i - p_i) > 0` are equivalent to `φ(x) < ⟪x, e⟫`, where
+`φ(x) = max_{i ∈ I} (⟪x, e⟫ - √|I| σ_i (x_i - p_i))`.
+This function is Lipschitz and invariant under translation along `e`.
 -/
 
 @[expose] public section
