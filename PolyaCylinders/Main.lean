@@ -13,11 +13,11 @@ public import PolyaCylinders.OpenCubeLip
 public import PolyaCylinders.NeumannCompactH1
 
 /-!
-# Main theorems for Pólya's conjecture on products `(0, a) × Ω`
+# Half-order Riesz bounds, strict Pólya inequalities on cylinders and sharpness
 
 Proves all six theorems stated in `Challenge.lean`:
-1. `PolyaCylinders.theorem_cylinder` (Theorem `cylinder`)
-2. `PolyaCylinders.theorem_half` (Theorem `half`)
+1. `PolyaCylinders.theorem_cylinder` (Corollary 1.2)
+2. `PolyaCylinders.theorem_half` (Theorem 1.1)
 3. `PolyaCylinders.strict_polya_cylinder_dirichlet`
 4. `PolyaCylinders.strict_dirichlet_half_order_riesz`
 5. `PolyaCylinders.strict_dirichlet_half_order_riesz_optimal`
@@ -120,7 +120,7 @@ theorem strict_neumann_half_order_riesz_compact_H1 (n : ℕ) (hn : 1 ≤ n)
   · exact NeumannHalfOrder.half_order_dim_ge_two_of_open_bdd (by omega)
       hΩ.2.2.1.nonempty hΩ.1 hΩ.2.1 hlam
 
-/-- **Dirichlet part of Theorem `half` under the weaker hypothesis.** -/
+/-- **Dirichlet part of Theorem 1.1 under the weaker hypothesis.** -/
 theorem strict_dirichlet_half_order_riesz (n : ℕ) (hn : 1 ≤ n)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) (hne : Ω.Nonempty)
     (hopen : IsOpen Ω) (hfin : volume Ω < ⊤)
@@ -131,7 +131,7 @@ theorem strict_dirichlet_half_order_riesz (n : ℕ) (hn : 1 ≤ n)
   rw [← rieszConstant_eq_semiclassicalConstant_half n]
   exact DirichletHalfOrder.strict_dirichlet_half_order_riesz n hn Ω hne hopen hfin lam hlam
 
-/-- **Theorem `half` (strict two-sided half-order Riesz inequality).** -/
+/-- **Theorem 1.1 (strict two-sided half-order Riesz inequality).** -/
 theorem theorem_half (n : ℕ) (hn : 1 ≤ n)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) (hΩ : IsBoundedDomainCompactH1 n Ω)
     (lam : ℝ) (hlam : 0 < lam) :
@@ -144,7 +144,7 @@ theorem theorem_half (n : ℕ) (hn : 1 ≤ n)
   ⟨strict_dirichlet_half_order_riesz n hn Ω hΩ.2.2.1.nonempty hΩ.1 hΩ.2.1.measure_lt_top lam hlam,
    strict_neumann_half_order_riesz_compact_H1 n hn Ω hΩ lam hlam⟩
 
-/-- **Dirichlet part of Theorem `cylinder` under the weaker hypothesis.** -/
+/-- **Dirichlet part of Corollary 1.2 under the weaker hypothesis.** -/
 theorem strict_polya_cylinder_dirichlet (n : ℕ) (hn : 1 ≤ n)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) (hne : Ω.Nonempty)
     (hopen : IsOpen Ω) (hfin : volume Ω < ⊤)
@@ -160,7 +160,7 @@ theorem strict_polya_cylinder_dirichlet (n : ℕ) (hn : 1 ≤ n)
   rw [hvol, unitBallVolume_eq] at h
   simpa [mul_assoc] using h
 
-/-- **Theorem `cylinder` (strict Pólya inequalities for products `(0, a) × Ω`).** -/
+/-- **Corollary 1.2 (strict Pólya inequalities for products `(0, a) × Ω`).** -/
 theorem theorem_cylinder (n : ℕ) (hn : 1 ≤ n)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) (hΩ : IsBoundedDomainCompactH1 n Ω)
     (a : ℝ) (ha : 0 < a) (k : ℕ) (hk : 1 ≤ k) :

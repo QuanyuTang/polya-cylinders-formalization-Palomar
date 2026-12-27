@@ -6,7 +6,7 @@ public import Mathlib
 # Core definitions for the Dirichlet half-order Riesz bound and Pólya inequalities
 
 The Dirichlet counting function here includes equality at the threshold. It corresponds
-to the auxiliary count in the manuscript's proof of Theorem 1.1.
+to the auxiliary count in the manuscript's proof of Corollary 1.2.
 
 * `L2R n`, `L2 O`: real `L²(ℝⁿ)` and `L²(O)`.
 * `TestFunction O u`: `u ∈ C_c^∞(O; ℝ)`.

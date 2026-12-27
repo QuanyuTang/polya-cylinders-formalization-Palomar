@@ -3,25 +3,25 @@ module
 public import Mathlib
 
 /-!
-# Palomar Challenge: Pólya's conjecture for products of an interval and a Euclidean domain
+# Palomar Challenge: Strict Semiclassical Bounds for Riesz Means of Order 1/2
 
 This file is the standalone statement of record for Palomar verification. It imports only
 Mathlib, defines the required notions in the namespace `PalomarPolyaCylinders`, and states
-the main theorems (`cylinder` and `half`):
+the six results in Palomar verification order:
 
-1. `PalomarPolyaCylinders.theorem_cylinder` (Theorem `cylinder`):
+1. `PalomarPolyaCylinders.theorem_cylinder` (Corollary 1.2):
    for every `n ≥ 1`, every bounded domain (open, bounded, connected) `Ω ⊂ ℝ^n` such that the
    embedding `H¹(Ω) ↪ L²(Ω)` is compact, every `a > 0`, and every integer `k ≥ 1`,
    with `Ω_a = (0, a) × Ω ⊂ ℝ^{n+1}`,
    `λ_k(Ω_a) > 4π² (k / (ω_{n+1} a |Ω|))^{2/(n+1)} > μ_k(Ω_a)`.
-2. `PalomarPolyaCylinders.theorem_half` (Theorem `half`):
+2. `PalomarPolyaCylinders.theorem_half` (Theorem 1.1):
    under the same hypotheses, for every `λ > 0`,
    `R^D_Ω(λ) < L_{1/2, n} |Ω| λ^{(n+1)/2} < R^N_Ω(λ)`.
 3. `PalomarPolyaCylinders.strict_polya_cylinder_dirichlet`:
-   the Dirichlet inequality in Theorem `cylinder` holds for any nonempty open `Ω ⊂ ℝ^n` of
+   the Dirichlet inequality in Corollary 1.2 holds for any nonempty open `Ω ⊂ ℝ^n` of
    finite measure.
 4. `PalomarPolyaCylinders.strict_dirichlet_half_order_riesz`:
-   the Dirichlet inequality in Theorem `half` holds for any nonempty open `Ω ⊂ ℝ^n` of
+   the Dirichlet inequality in Theorem 1.1 holds for any nonempty open `Ω ⊂ ℝ^n` of
    finite measure.
 5. `PalomarPolyaCylinders.strict_dirichlet_half_order_riesz_optimal`:
    optimality of `L_{1/2, n}` for the Dirichlet half-order Riesz inequality.
@@ -238,9 +238,9 @@ noncomputable def neumannRieszMean {n : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin 
     (lam : ℝ) : ENNReal :=
   ∑' j : ℕ, (ENNReal.ofReal lam - neumannEigenvalue Ω j) ^ ((1 : ℝ) / 2)
 
-/-! ### Main theorems (`thm:cylinder` and `thm:half`) -/
+/-! ### Corollary 1.2 and Theorem 1.1 -/
 
-/-- **Theorem `cylinder` (strict Pólya inequalities for products `(0, a) × Ω`).**
+/-- **Corollary 1.2 (strict Pólya inequalities for products `(0, a) × Ω`).**
 For every `n ≥ 1`, every bounded domain `Ω ⊂ ℝ^n` with compact embedding `H¹(Ω) ↪ L²(Ω)`,
 every `a > 0`, and every integer `k ≥ 1`, with `Ω_a = (0, a) × Ω`:
 `μ_k(Ω_a) < 4π² (k / (ω_{n+1} a |Ω|))^{2/(n+1)} < λ_k(Ω_a)`. -/
@@ -257,7 +257,7 @@ theorem theorem_cylinder (n : ℕ) (hn : 1 ≤ n)
       dirichletEigenvalue (leftCylinder n a Ω) k := by
   sorry
 
-/-- **Theorem `half` (strict two-sided half-order Riesz inequality).**
+/-- **Theorem 1.1 (strict two-sided half-order Riesz inequality).**
 For every `n ≥ 1`, every bounded domain `Ω ⊂ ℝ^n` with compact embedding `H¹(Ω) ↪ L²(Ω)`,
 and every `λ > 0`:
 `R^D_Ω(λ) < L_{1/2, n} |Ω| λ^{(n+1)/2} < R^N_Ω(λ)`. -/
@@ -272,7 +272,7 @@ theorem theorem_half (n : ℕ) (hn : 1 ≤ n)
       neumannRieszMean Ω lam := by
   sorry
 
-/-- **Dirichlet part of Theorem `cylinder` under the weaker hypothesis.**
+/-- **Dirichlet part of Corollary 1.2 under the weaker hypothesis.**
 Holds for every nonempty open set `Ω ⊂ ℝ^n` of finite measure. -/
 theorem strict_polya_cylinder_dirichlet (n : ℕ) (hn : 1 ≤ n)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) (hne : Ω.Nonempty)
@@ -284,7 +284,7 @@ theorem strict_polya_cylinder_dirichlet (n : ℕ) (hn : 1 ≤ n)
       dirichletEigenvalue (leftCylinder n a Ω) k := by
   sorry
 
-/-- **Dirichlet part of Theorem `half` under the weaker hypothesis.**
+/-- **Dirichlet part of Theorem 1.1 under the weaker hypothesis.**
 Holds for every nonempty open set `Ω ⊂ ℝ^n` of finite measure. -/
 theorem strict_dirichlet_half_order_riesz (n : ℕ) (hn : 1 ≤ n)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) (hne : Ω.Nonempty)

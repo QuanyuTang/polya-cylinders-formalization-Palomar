@@ -3,12 +3,13 @@
 version: "v0.4"
 
 project:
-  name: "Pólya's Conjecture for Products of an Interval and a Euclidean Domain"
+  name: "Strict Semiclassical Bounds for Riesz Means of Order 1/2"
   description: >-
-    A Lean 4 / Mathlib formalization proving both the strict Dirichlet and strict Neumann
-    parts of Pólya's conjecture on product cylinders (0, a) × Ω ⊂ ℝ^{n+1} (n ≥ 1, a > 0),
-    together with the sharp two-sided half-order Riesz mean inequality
-    R^D_Ω(λ) < L_{1/2, n} |Ω| λ^{(n+1)/2} < R^N_Ω(λ) and optimality of both constants.
+    Lean 4 proofs of the strict two-sided inequality for Riesz means of order 1/2,
+    R^D_Ω(λ) < L_{1/2, n} |Ω| λ^{(n+1)/2} < R^N_Ω(λ) for λ > 0 and n ≥ 1,
+    and of the sharpness of L_{1/2, n} on each side. The project also proves
+    the strict Dirichlet and Neumann inequalities in Pólya's conjecture on
+    cylinders (0, a) × Ω ⊂ ℝ^{n+1} for every a > 0.
     For the Neumann inequalities, Ω is any bounded domain (open, bounded, connected) such
     that the embedding H¹(Ω) ↪ L²(Ω) is compact (no Lipschitz boundary assumption required).
     For the Dirichlet inequalities, Ω may be any nonempty open set of finite measure.
@@ -27,17 +28,18 @@ classification:
   msc2020: ["35P15", "35P20", "35J05"]
 
 sources:
-  - title: "Pólya's Conjecture for Products of an Interval and a Euclidean Domain"
+  - title: "Strict Semiclassical Bounds for Riesz Means of Order 1/2"
     authors:
       - "Xiang He"
       - "Quanyu Tang"
       - "Zuoqin Wang"
     type: paper
-    location: "Theorem cylinder and Theorem half (LaTeX source intentionally omitted from this repository)"
+    location: "Theorem 1.1 (1.3), Corollary 1.2 (1.6), and sharpness in Section 2"
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Formalized by Gemini directly from the authors' original informal proof.
+      The formal proofs differ from the manuscript in some intermediate steps.
+      Both Dirichlet bounds also hold for every nonempty open set of finite measure.
       The original LaTeX manuscript is intentionally omitted from this repository.
 
 status:
@@ -104,9 +106,8 @@ automation:
       models: ["Gemini"]
       framework: "Lean 4 and Mathlib"
       tool_setup: >-
-        Formalized by Gemini from the authors' original informal proof in Lean 4 (v4.36.0)
-        using Mathlib and Lean-FunctionSpaces. All theorems, definitions, and Palomar
-        Challenge/Solution interfaces were verified against the Lean kernel and axiom audit.
+        Gemini assisted with the original formalization of the authors' results
+        in Lean 4 (v4.36.0) using Mathlib and Lean-FunctionSpaces.
     - method: agent
       models: ["Codex"]
       framework: "Lean 4 and Mathlib"
@@ -117,6 +118,6 @@ automation:
 review:
   status: "agent-reviewed"
   notes: >-
-    Compared the statements and definitions with the manuscript's cylinder and
-    half-order theorems, including the two counting endpoints, spectral indexing,
+    Compared the statements and definitions with Theorem 1.1 and Corollary 1.2
+    of the manuscript, including the two counting endpoints, spectral indexing,
     compact embedding hypothesis and scope of sharpness.

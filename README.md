@@ -1,14 +1,21 @@
-# Pólya's Conjecture for Products of an Interval and a Euclidean Domain
+# Strict Semiclassical Bounds for Riesz Means of Order 1/2
 
 **Authors:** Xiang He, Quanyu Tang, Zuoqin Wang
 
-This Lean 4 formalization was created by **Gemini** based on the authors' original informal proof. It unconditionally proves both the strict Dirichlet and strict Neumann parts of Pólya's conjecture on product cylinders $(0, a) \times \Omega \subset \mathbb{R}^{n+1}$ ($n \ge 1$, $a \gt 0$), as well as the sharp two-sided half-order Riesz mean inequality on $\Omega$ with optimal constants, using only the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and zero `sorry`s outside the six deliberate placeholders in `Challenge.lean`.
+This project proves the strict two-sided half-order Riesz mean inequality in Lean 4 and establishes the sharpness of the semiclassical constant on each side. It also proves the strict Dirichlet and Neumann inequalities in Pólya's conjecture for cylinders $(0,a) \times \Omega$.
+
+| Manuscript result | Real-valued Lean declaration |
+| --- | --- |
+| Theorem 1.1, equation (1.3) · Half-order Riesz means | [`PolyaCylinders.theorem_half_real`](PolyaCylinders/Real.lean#L76-L85) |
+| Corollary 1.2, equation (1.6) · Cylinders | [`PolyaCylinders.theorem_cylinder_real`](PolyaCylinders/Real.lean#L60-L73) |
+
+Gemini assisted with the original formalization. Codex contributed additional Lean proofs, including the finiteness arguments needed for the two real-valued statements.
 
 [Main proof](PolyaCylinders/Main.lean) · [Palomar Challenge](Challenge.lean) · [Palomar Solution](Solution.lean) · [Verification audit](verification/Audit.lean) · [Metadata](formalization.yaml)
 
 ## What is proved and formalized
 
-Let $n \ge 1$ and let $\Omega \subset \mathbb{R}^n$ be a bounded domain (open, bounded, connected) such that the embedding $H^1(\Omega) \hookrightarrow L^2(\Omega)$ is compact (no Lipschitz boundary assumption is required).
+Let $n \ge 1$ and let $\Omega \subset \mathbb{R}^n$ be a nonempty, bounded, connected open set such that the embedding $H^1(\Omega) \hookrightarrow L^2(\Omega)$ is compact (no Lipschitz boundary assumption is required).
 
 - **Dirichlet Laplacian:** eigenvalues $0 \lt \lambda_1(\Omega) \le \lambda_2(\Omega) \le \cdots$ are defined variationally by the Courant–Fischer min–max formula for the energy form $`\sum_{i=1}^n \|D_i u\|_{L^2(\mathbb{R}^n)}^2`$ on $H^1_0(\Omega; \mathbb{R})$ (the closure of $C_c^\infty(\Omega; \mathbb{R})$ in $L^2(\mathbb{R}^n) \oplus L^2(\mathbb{R}^n)^n$), indexed from $1$ and repeated with multiplicity.
 - **Neumann Laplacian:** eigenvalues $0 = \mu_0(\Omega) \le \mu_1(\Omega) \le \cdots$ are defined variationally by the Courant–Fischer min–max formula for the energy form $`\sum_{i=1}^n \|D_i u\|_{L^2(\Omega)}^2`$ on $H^1(\Omega; \mathbb{C})$ (weak gradients in $L^2(\Omega; \mathbb{C})^n$), indexed from $0$ and repeated with multiplicity.
@@ -20,7 +27,7 @@ L^{\mathrm{cl}}_{\gamma, s} = \frac{\Gamma(1 + \gamma)}{(4\pi)^{s/2}\,\Gamma(1 +
 L_{1/2, n} = L^{\mathrm{cl}}_{1/2, n} = \frac{\omega_{n+1}}{2^{n+1}\pi^n}.
 ```
 
-The formalization establishes the following six theorems (stated in `Challenge.lean` under namespace `PalomarPolyaCylinders`, proved in `PolyaCylinders/Main.lean`, and exported by `Solution.lean`):
+The following six results appear in Palomar verification order. `Challenge.lean` states them in the `PalomarPolyaCylinders` namespace, `PolyaCylinders/Main.lean` proves them, and `Solution.lean` exports them.
 
 ### 1. Strict Pólya inequalities on cylinders (`theorem_cylinder`)
 
@@ -66,18 +73,18 @@ For every $n \ge 1$ and every $C \gt L_{1/2, n}$, there exist a bounded domain $
 
 ## Correspondence with the manuscript
 
-Lean proves the statements of Theorems 1.1 and 1.2. Some intermediate arguments differ from the revised manuscript.
+The formal proofs of Theorem 1.1 and Corollary 1.2 differ from the manuscript in some intermediate steps.
 
 - **Dirichlet.** The manuscript uses Brouwer's fixed point theorem to choose a symmetric positive definite matrix $B$. In [the Lean construction](DirichletHalfOrder/Path.lean), $B$ is lower triangular and the matrix path remains symmetric. The [equivariant zero theorem](DirichletHalfOrder/EquivParityFinal.lean) uses a mod-2 parity argument for matrix size at least two. The [scalar estimates](DirichletHalfOrder/ScalarLine.lean) use different auxiliary weights and coefficients, including $\beta=495/1000$ and $\kappa=873/1000$ in place of $2/5$ and $3/4$. The sharp constant $L_{1/2,n}$ is unchanged.
 - **Neumann.** The [trace argument](NeumannHalfOrder/LineTrace.lean) constructs a finite orthonormal family of trial functions and transfers the resulting bound by a termwise min–max comparison. This gives the variational form of the trace inequality needed for the Riesz mean estimate.
 
 Labels such as `lem:zero` in source comments are internal references. Use the Lean declaration names to locate the proofs.
 
-The proof of Theorem 1.1 counts Dirichlet eigenvalues **at or below** the threshold and Neumann eigenvalues **strictly below** it. At the proposed bound for index $k$, these counts are respectively at most $k-1$ and at least $k+1$. This excludes equality on both sides, including at repeated eigenvalues. See [the Dirichlet count](DirichletHalfOrder/ProductCubes.lean) and [the Neumann product basis](NeumannHalfOrder/Cylinder.lean).
+The Lean proof of Corollary 1.2 counts Dirichlet eigenvalues **at or below** the threshold and Neumann eigenvalues **strictly below** it. At the proposed bound for index $k$, these counts are respectively at most $k-1$ and at least $k+1$. This excludes equality on both sides, including at repeated eigenvalues. See [the Dirichlet count](DirichletHalfOrder/ProductCubes.lean) and [the Neumann product basis](NeumannHalfOrder/Cylinder.lean).
 
 The six Palomar statements use extended nonnegative reals for the variational infima and infinite sums. [Real.lean](PolyaCylinders/Real.lean) proves that the Dirichlet cylinder eigenvalue and the Neumann Riesz mean are finite under the stated hypotheses. The opposite endpoints are finite by the upper bounds. Import `PolyaCylinders` for the resulting real-valued theorems `PolyaCylinders.theorem_cylinder_real` and `PolyaCylinders.theorem_half_real`.
 
-For Theorem 1.2, [`PolyaCylinders.strict_dirichlet_half_order_riesz_optimal_compact_H1`](PolyaCylinders/Main.lean) proves Dirichlet sharpness even on the bounded connected domains with compact embedding used for the two-sided inequality. Both sharpness proofs use open cubes at energy one. The [axiom audit](verification/Audit.lean) checks these three additional results alongside the six original Palomar exports.
+For the sharpness result in Section 2, [the Dirichlet proof](PolyaCylinders/Main.lean#L269) and [the Neumann proof](PolyaCylinders/Main.lean#L344) both use open cubes at energy one. In particular, `PolyaCylinders.strict_dirichlet_half_order_riesz_optimal_compact_H1` proves Dirichlet sharpness within the class of domains in Theorem 1.1. The [axiom audit](verification/Audit.lean) checks the two real-valued results and the Dirichlet sharpness result for this class alongside the six original Palomar exports.
 
 ## Proof architecture
 
@@ -91,7 +98,7 @@ For Theorem 1.2, [`PolyaCylinders.strict_dirichlet_half_order_riesz_optimal_comp
 | `PolyaCylinders/CoordSwap.lean` | Linear isometry equivalence bridging $(0, a) \times \Omega$ and $\Omega \times (0, a)$ for both Dirichlet and Neumann spectra |
 | `PolyaCylinders/OpenCubeLip.lean` | Proof that open cubes $(0, s)^n$ are bounded Lipschitz open sets (via inward diagonal epigraph charts) |
 | `PolyaCylinders/NeumannCompactH1.lean` | Isometric identification of the two Sobolev space definitions, compactness for bounded Lipschitz domains and existence of a Neumann eigenbasis under the compact embedding hypothesis |
-| `PolyaCylinders/Main.lean` | Assembly of the six main theorems, including sharpness via cubes, and Dirichlet sharpness on the compact embedding class |
+| `PolyaCylinders/Main.lean` | Assembly of the six Palomar results, including sharpness via cubes, and Dirichlet sharpness on the compact embedding class |
 | `PolyaCylinders/Real.lean` | Finiteness of the endpoints and both strict inequalities over the reals |
 | `verification/Audit.lean` | Guarded `#print axioms` checks and `rfl` definitional-equality checks across `PalomarPolyaCylinders`, `PolyaCylinders`, `DirichletHalfOrder`, and `NeumannHalfOrder` |
 
@@ -103,6 +110,8 @@ For Theorem 1.2, [`PolyaCylinders.strict_dirichlet_half_order_riesz_optimal_comp
 - **Axioms used:** `[propext, Classical.choice, Quot.sound]` only (verified by `verification/Audit.lean`).
 
 ## Verification and reproduction
+
+The manuscript links to [commit `7ecc63a`](https://github.com/QuanyuTang/polya-cylinders-formalization-Palomar/tree/7ecc63aa6f46a3b566ea9f6d22623c694e0fb190). Its [verification run](https://github.com/QuanyuTang/polya-cylinders-formalization-Palomar/actions/runs/51922409461) passed the build, axiom audit and Palomar Comparator checks.
 
 ```bash
 # Check Lean source headers and line limits

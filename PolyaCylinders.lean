@@ -8,7 +8,7 @@ public import PolyaCylinders.Main
 public import PolyaCylinders.Real
 
 /-!
-# Pólya's Conjecture for Products of an Interval and a Euclidean Domain
+# Strict Semiclassical Bounds for Riesz Means of Order 1/2
 
 Root library module aggregating the combined formalization.
 -/

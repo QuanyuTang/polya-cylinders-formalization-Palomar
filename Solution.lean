@@ -3,26 +3,26 @@ module
 public import PolyaCylinders.Main
 
 /-!
-# Palomar Solution: Pólya's conjecture for products of an interval and a Euclidean domain
+# Palomar Solution: Strict Semiclassical Bounds for Riesz Means of Order 1/2
 
 This standalone solution module mirrors the definitions and theorem statements of
 `Challenge.lean` (without importing `Challenge.lean`) in the namespace
 `PalomarPolyaCylinders`, and proves all six theorems unconditionally without `sorry`
 or custom axioms using `PolyaCylinders.Main`:
 
-1. `PalomarPolyaCylinders.theorem_cylinder` (Theorem `cylinder`):
+1. `PalomarPolyaCylinders.theorem_cylinder` (Corollary 1.2):
    for every `n ≥ 1`, every bounded domain (open, bounded, connected) `Ω ⊂ ℝ^n` such that the
    embedding `H¹(Ω) ↪ L²(Ω)` is compact, every `a > 0`, and every integer `k ≥ 1`,
    with `Ω_a = (0, a) × Ω ⊂ ℝ^{n+1}`,
    `λ_k(Ω_a) > 4π² (k / (ω_{n+1} a |Ω|))^{2/(n+1)} > μ_k(Ω_a)`.
-2. `PalomarPolyaCylinders.theorem_half` (Theorem `half`):
+2. `PalomarPolyaCylinders.theorem_half` (Theorem 1.1):
    under the same hypotheses, for every `λ > 0`,
    `R^D_Ω(λ) < L_{1/2, n} |Ω| λ^{(n+1)/2} < R^N_Ω(λ)`.
 3. `PalomarPolyaCylinders.strict_polya_cylinder_dirichlet`:
-   the Dirichlet inequality in Theorem `cylinder` holds for any nonempty open `Ω ⊂ ℝ^n` of
+   the Dirichlet inequality in Corollary 1.2 holds for any nonempty open `Ω ⊂ ℝ^n` of
    finite measure.
 4. `PalomarPolyaCylinders.strict_dirichlet_half_order_riesz`:
-   the Dirichlet inequality in Theorem `half` holds for any nonempty open `Ω ⊂ ℝ^n` of
+   the Dirichlet inequality in Theorem 1.1 holds for any nonempty open `Ω ⊂ ℝ^n` of
    finite measure.
 5. `PalomarPolyaCylinders.strict_dirichlet_half_order_riesz_optimal`:
    optimality of `L_{1/2, n}` for the Dirichlet half-order Riesz inequality.
