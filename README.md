@@ -111,7 +111,7 @@ For the sharpness result in Section 2, [the Dirichlet proof](PolyaCylinders/Main
 
 ## Verification and reproduction
 
-The manuscript links to [commit `7ecc63a`](https://github.com/QuanyuTang/polya-cylinders-formalization-Palomar/tree/7ecc63aa6f46a3b566ea9f6d22623c694e0fb190). Its [verification run](https://github.com/QuanyuTang/polya-cylinders-formalization-Palomar/actions/runs/51922409461) passed the build, axiom audit and Palomar Comparator checks.
+[Commit `fa448a5`](https://github.com/QuanyuTang/polya-cylinders-formalization-Palomar/tree/fa448a5672ce13565eccb7d3eccff57ba6c0b0dd) passed the Lean build, the axiom audit and the Palomar Comparator checks. See the [verification run](https://github.com/QuanyuTang/polya-cylinders-formalization-Palomar/actions/runs/52119696094).
 
 ```bash
 # Check Lean source headers and line limits
